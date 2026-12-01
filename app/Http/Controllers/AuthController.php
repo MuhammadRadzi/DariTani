@@ -25,7 +25,7 @@ class AuthController extends Controller
         ]);
 
         $user = User::where('email_user', $credentials['email_user'])
-            ->whereIn('role', ['customer', 'farmer'])
+            ->whereIn('role', ['customer', 'farmer', 'admin'])
             ->first();
 
         if (! $user || ! Hash::check($credentials['password'], $user->password_hash)) {
@@ -34,12 +34,18 @@ class AuthController extends Controller
                 ->onlyInput('email_user');
         }
 
-        Customer::firstOrCreate(['id_user' => $user->id_user]);
+        if ($user->role === 'customer') {
+            Customer::firstOrCreate(['id_user' => $user->id_user]);
+        }
 
         Auth::login($user);
         $request->session()->regenerate();
 
-        return redirect()->route($user->role === 'farmer' ? 'kebun-saya.index' : 'user.index');
+        return redirect()->route(match ($user->role) {
+            'admin'  => 'admin.categories.index',
+            'farmer' => 'kebun-saya.index',
+            default  => 'user.index',
+        });
     }
 
     public function showRegister(): View

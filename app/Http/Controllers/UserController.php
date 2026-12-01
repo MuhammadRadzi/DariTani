@@ -27,18 +27,21 @@ class UserController extends Controller
                 });
             })
             ->when($kategori, function ($query) use ($kategori) {
-                $query->whereHas('products', fn($p) => $p->where('id_category', $kategori));
+                $query->whereHas('products', fn ($p) => $p->where('id_category', $kategori)
+                    ->where('is_available', true)
+                    ->where('stock_qty', '>', 0));
             })
             ->get();
 
-        $categories = Category::all();
+        $categories = Category::orderBy('id_category')->get();
+        $activeCategory = $kategori ? $categories->firstWhere('id_category', $kategori) : null;
 
         /** @var User $authUser */
         $authUser = Auth::user();
         $customer = $authUser->customer;
         $bookmarkedFarmIds = $customer->bookmarks()->pluck('id_farm')->toArray();
 
-        return view('user.index', compact('farms', 'categories', 'bookmarkedFarmIds', 'q', 'kategori'));
+        return view('user.index', compact('farms', 'categories', 'activeCategory', 'bookmarkedFarmIds', 'q', 'kategori'));
     }
 
     public function edit(): View

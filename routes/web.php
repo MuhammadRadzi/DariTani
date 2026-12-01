@@ -1,6 +1,7 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\AdminCategoryController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\UserController;
@@ -90,4 +91,16 @@ Route::middleware(['auth', 'role:farmer'])->group(function () {
 
     Route::get('/profil-petani', [ProfilPetaniController::class, 'edit'])->name('profil-petani.edit');
     Route::put('/profil-petani', [ProfilPetaniController::class, 'update'])->name('profil-petani.update');
+});
+
+/*
+|--------------------------------------------------------------------------
+| Admin routes (butuh login sebagai admin)
+|--------------------------------------------------------------------------
+*/
+Route::middleware(['auth', 'role:admin'])->prefix('admin')->name('admin.')->group(function () {
+    Route::get('/kategori', [AdminCategoryController::class, 'index'])->name('categories.index');
+    Route::post('/kategori', [AdminCategoryController::class, 'store'])->name('categories.store');
+    Route::put('/kategori/{category}', [AdminCategoryController::class, 'update'])->name('categories.update');
+    Route::delete('/kategori/{category}', [AdminCategoryController::class, 'destroy'])->name('categories.destroy');
 });
