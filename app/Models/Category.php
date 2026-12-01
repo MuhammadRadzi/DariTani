@@ -16,6 +16,7 @@ class Category extends Model
     protected $fillable = [
         'name_category',
         'description',
+        'icon_category',
     ];
 
     public function products(): HasMany

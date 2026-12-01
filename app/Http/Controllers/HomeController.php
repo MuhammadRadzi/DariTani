@@ -13,9 +13,11 @@ class HomeController extends Controller
     public function index(): RedirectResponse|View
     {
         if (Auth::check()) {
-            return Auth::user()->role === 'farmer'
-                ? redirect()->route('kebun-saya.index')
-                : redirect()->route('user.index');
+            return redirect()->route(match (Auth::user()->role) {
+                'admin'  => 'admin.categories.index',
+                'farmer' => 'kebun-saya.index',
+                default  => 'user.index',
+            });
         }
 
         $products = Product::with(['category', 'farm.farmer.user'])
