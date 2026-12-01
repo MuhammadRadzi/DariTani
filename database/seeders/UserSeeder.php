@@ -19,7 +19,10 @@ class UserSeeder extends Seeder
             'role' => 'admin',
             'is_active' => true,
             'login_with' => 'email',
-            'password_hash' => Hash::make('password'),
+            // Lokal: 'password'. Server lain: wajib isi ADMIN_SEED_PASSWORD di .env.
+            'password_hash' => Hash::make(
+                app()->environment('local') ? 'password' : env('ADMIN_SEED_PASSWORD')
+            ),
         ]);
 
         Admin::create([

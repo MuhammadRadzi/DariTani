@@ -18,9 +18,11 @@ return Application::configure(basePath: dirname(__DIR__))
 
         // Pengguna yang sudah login lalu membuka /login atau /register
         // diarahkan sesuai rolenya.
-        $middleware->redirectUsersTo(fn () => auth()->user()?->role === 'farmer'
-            ? route('kebun-saya.index')
-            : route('user.index'));
+        $middleware->redirectUsersTo(fn () => match (auth()->user()?->role) {
+            'admin'  => route('admin.categories.index'),
+            'farmer' => route('kebun-saya.index'),
+            default  => route('user.index'),
+        });
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         $exceptions->shouldRenderJsonWhen(

@@ -59,7 +59,7 @@
                 </div>
                 <div>
                     <label for="icon_category" class="block text-xs font-medium text-gray-700 mb-1">Ikon Kategori (opsional)</label>
-                    <input id="icon_category" type="file" name="icon_category" accept="image/png,image/jpeg,image/webp,image/svg+xml"
+                    <input id="icon_category" type="file" name="icon_category" accept="image/png,image/jpeg,image/webp"
                            class="w-full text-xs text-gray-600 file:mr-2 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:bg-brand-50 file:text-brand-700 hover:file:bg-brand-100">
                 </div>
                 <div class="md:col-span-3 flex justify-end">
@@ -105,7 +105,7 @@
                                     Edit
                                 </button>
                                 <form action="{{ route('admin.categories.destroy', $category) }}" method="POST"
-                                      onsubmit="return confirm('Hapus kategori {{ addslashes($category->name_category) }}?')">
+                                      onsubmit="return confirm(@js('Hapus kategori ' . $category->name_category . '?'))">
                                     @csrf
                                     @method('DELETE')
                                     <button type="submit"
@@ -133,7 +133,7 @@
                             </div>
                             <div>
                                 <label class="block text-xs font-medium text-gray-700 mb-1">Ganti Ikon (opsional)</label>
-                                <input type="file" name="icon_category" accept="image/png,image/jpeg,image/webp,image/svg+xml"
+                                <input type="file" name="icon_category" accept="image/png,image/jpeg,image/webp"
                                        class="w-full text-xs text-gray-600">
                             </div>
                             <div class="md:col-span-3 flex justify-end gap-2">

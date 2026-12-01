@@ -25,11 +25,11 @@ class AdminCategoryController extends Controller
         $data = $request->validate([
             'name_category' => ['required', 'string', 'max:100', 'unique:category,name_category'],
             'description'   => ['nullable', 'string', 'max:500'],
-            'icon_category' => ['nullable', 'file', 'mimes:png,jpg,jpeg,webp,svg', 'max:1024'],
+            'icon_category' => ['nullable', 'file', 'mimes:png,jpg,jpeg,webp', 'max:1024'],
         ], [
             'name_category.required' => 'Nama kategori wajib diisi.',
             'name_category.unique'   => 'Nama kategori sudah ada.',
-            'icon_category.mimes'    => 'Ikon harus berupa PNG, JPG, WEBP, atau SVG.',
+            'icon_category.mimes'    => 'Ikon harus berupa PNG, JPG, atau WEBP.',
             'icon_category.max'      => 'Ukuran ikon maksimal 1 MB.',
         ]);
 
@@ -52,11 +52,11 @@ class AdminCategoryController extends Controller
                 Rule::unique('category', 'name_category')->ignore($category->id_category, 'id_category'),
             ],
             'description'   => ['nullable', 'string', 'max:500'],
-            'icon_category' => ['nullable', 'file', 'mimes:png,jpg,jpeg,webp,svg', 'max:1024'],
+            'icon_category' => ['nullable', 'file', 'mimes:png,jpg,jpeg,webp', 'max:1024'],
         ], [
             'name_category.required' => 'Nama kategori wajib diisi.',
             'name_category.unique'   => 'Nama kategori sudah ada.',
-            'icon_category.mimes'    => 'Ikon harus berupa PNG, JPG, WEBP, atau SVG.',
+            'icon_category.mimes'    => 'Ikon harus berupa PNG, JPG, atau WEBP.',
             'icon_category.max'      => 'Ukuran ikon maksimal 1 MB.',
         ]);
 

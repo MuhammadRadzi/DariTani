@@ -166,4 +166,36 @@ class CategoryManagementTest extends TestCase
         $this->assertSame('Bayam Segar', $hasil->first()->product_name);
         $this->assertSame($kebunSayur->id_farm, $hasil->first()->id_farm);
     }
+
+    public function test_login_admin_diarahkan_ke_manajemen_kategori(): void
+    {
+        $this->makeUser('admin@example.test', 'admin');
+
+        $this->post(route('login.submit'), [
+            'email_user' => 'admin@example.test',
+            'password'   => 'password123',
+        ])->assertRedirect(route('admin.categories.index'));
+    }
+
+    public function test_admin_yang_sudah_login_membuka_login_diarahkan_ke_manajemen_kategori(): void
+    {
+        $admin = $this->makeUser('admin@example.test', 'admin');
+
+        $this->actingAs($admin)
+            ->get(route('login'))
+            ->assertRedirect(route('admin.categories.index'));
+    }
+
+    public function test_admin_tidak_dapat_mengunggah_ikon_svg(): void
+    {
+        Storage::fake('public');
+        $admin = $this->makeUser('admin@example.test', 'admin');
+
+        $res = $this->actingAs($admin)->post(route('admin.categories.store'), [
+            'name_category' => 'Uji SVG',
+            'icon_category' => UploadedFile::fake()->create('x.svg', 1, 'image/svg+xml'),
+        ]);
+
+        $res->assertSessionHasErrors('icon_category');
+    }
 }
