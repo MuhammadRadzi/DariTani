@@ -13,550 +13,421 @@
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 
     <style>
-        .glass-nav {
-            background: rgba(255, 255, 255, 0.85);
-            backdrop-filter: blur(16px);
-            -webkit-backdrop-filter: blur(16px);
-        }
+        [x-cloak] { display: none !important; }
         .glass-card {
             background: rgba(255, 255, 255, 0.75);
             backdrop-filter: blur(12px);
             -webkit-backdrop-filter: blur(12px);
             border: 1px solid rgba(255, 255, 255, 0.4);
         }
-        .glass-dark {
-            background: rgba(35, 51, 14, 0.75);
-            backdrop-filter: blur(16px);
-            border: 1px solid rgba(255, 255, 255, 0.1);
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #f1f1f1; }
+        ::-webkit-scrollbar-thumb { background: #6EA12B; border-radius: 4px; }
+        .reveal {
+            opacity: 0;
+            transform: translateY(32px);
+            transition: opacity 650ms cubic-bezier(0.22, 1, 0.36, 1), transform 650ms cubic-bezier(0.22, 1, 0.36, 1);
         }
-        .gradient-text {
-            background: linear-gradient(135deg, #527820 0%, #6EA12B 50%, #8AC936 100%);
-            -webkit-background-clip: text;
-            background-clip: text;
-            -webkit-text-fill-color: transparent;
+        .reveal.is-visible {
+            opacity: 1;
+            transform: translateY(0);
         }
-        .hero-gradient {
-            background: radial-gradient(circle at 80% 20%, rgba(110, 161, 43, 0.15) 0%, rgba(255, 255, 255, 0) 60%),
-                        linear-gradient(180deg, #F5FAEE 0%, #FFFFFF 100%);
-        }
-        .floating-anim {
-            animation: float 6s ease-in-out infinite;
-        }
-        @keyframes float {
-            0%, 100% { transform: translateY(0px); }
-            50% { transform: translateY(-12px); }
-        }
-        .pulse-subtle {
-            animation: pulse-glow 3s infinite;
-        }
-        @keyframes pulse-glow {
-            0%, 100% { opacity: 0.8; transform: scale(1); }
-            50% { opacity: 1; transform: scale(1.03); }
-        }
-        /* Custom scrollbar */
-        ::-webkit-scrollbar {
-            width: 8px;
-        }
-        ::-webkit-scrollbar-track {
-            background: #f1f1f1;
-        }
-        ::-webkit-scrollbar-thumb {
-            background: #6EA12B;
-            border-radius: 4px;
-        }
+        .reveal-delay-1 { transition-delay: 120ms; }
     </style>
 </head>
 <body class="font-sans text-slate-800 bg-white antialiased selection:bg-brand-300 selection:text-white">
 
-    <!-- Top Announcement Bar -->
-    <div class="bg-brand-500 text-white text-xs py-2 px-4 text-center font-medium flex items-center justify-center gap-2">
-        <i class="fa-solid fa-leaf text-brand-300"></i>
-        <span>Katalog Digital Petani Malino, Kabupaten Gowa — Terhubung langsung dengan Horeka & Pedagang Makassar tanpa tengkulak, gratis untuk petani.</span>
-    </div>
-
+    <div class="bg-gradient-to-b from-[#F5FAEE] via-[#F5FAEE] to-white pt-4">
     <!-- Main Navigation Bar -->
-    <header class="sticky top-0 z-50 glass-nav border-b border-emerald-100 transition-all duration-300">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
-            <!-- Brand Logo -->
-            <a href="#" class="flex items-center gap-3 group">
-                <x-logo variant="full" class="h-9 w-auto text-brand-500 group-hover:scale-105 transition-transform" />
-            </a>
-
-            <!-- Desktop Nav Links -->
-            <nav class="hidden md:flex items-center gap-8 font-medium text-sm text-slate-600">
-                <a href="#beranda" class="text-brand-400 font-semibold hover:text-brand-400 transition-colors">Beranda</a>
-                <a href="#tentang" class="hover:text-brand-400 transition-colors">Tentang Kami</a>
-                <a href="#fitur" class="hover:text-brand-400 transition-colors">Fitur Utama</a>
-                <a href="#katalog" class="hover:text-brand-400 transition-colors">Katalog</a>
-                <a href="#cara-kerja" class="hover:text-brand-400 transition-colors">Cara Kerja</a>
-                <a href="#kemitraan" class="hover:text-brand-400 transition-colors">Kemitraan</a>
-                <a href="#faq" class="hover:text-brand-400 transition-colors">FAQ</a>
-            </nav>
-
-            <!-- Right Action Buttons -->
-            <div class="hidden md:flex items-center gap-4">
-                @auth
-                    @if (Auth::user()->role === 'farmer')
-                        <a href="{{ route('kebun-saya.index') }}" class="text-sm font-semibold text-white bg-brand-400 hover:bg-brand-500 px-5 py-2.5 rounded-xl shadow-md transition-all flex items-center gap-2">
-                            <i class="fa-solid fa-tractor text-xs"></i>
-                            <span>Kebun Saya</span>
-                        </a>
-                    @else
-                        <a href="{{ route('user.index') }}" class="text-sm font-semibold text-white bg-brand-400 hover:bg-brand-500 px-5 py-2.5 rounded-xl shadow-md transition-all flex items-center gap-2">
-                            <i class="fa-solid fa-user text-xs"></i>
-                            <span>Dashboard Saya</span>
-                        </a>
-                    @endif
-                @else
-                    <a href="{{ route('login') }}" class="text-sm font-semibold text-slate-700 hover:text-brand-400 px-4 py-2 rounded-xl transition-colors">
-                        Masuk
-                    </a>
-                @endauth
-                <a href="#katalog" class="text-sm font-semibold bg-gradient-to-r from-brand-400 to-brand-300 text-white px-5 py-2.5 rounded-xl shadow-lg shadow-brand-400/25 hover:shadow-brand-400/40 hover:-translate-y-0.5 transition-all flex items-center gap-2">
-                    <i class="fa-solid fa-book-open text-xs"></i>
-                    <span>Lihat Katalog Petani</span>
+    <header x-data="{ hidden: false, hovering: false, lastY: 0, mobileOpen: false }"
+            @scroll.window="const y = window.scrollY; hidden = y > 90 && y > lastY && !hovering && !mobileOpen; lastY = y;"
+            @mousemove.window="if ($event.clientY < 80) hidden = false;"
+            @mouseenter="hovering = true; hidden = false;"
+            @mouseleave="hovering = false; if (window.scrollY > 90 && !mobileOpen) hidden = true;"
+            @click.outside="mobileOpen = false"
+            :class="hidden ? '-translate-y-24 opacity-0 pointer-events-none' : 'translate-y-0 opacity-100'"
+            class="fixed top-4 inset-x-0 flex flex-wrap md:justify-start md:flex-nowrap z-50 w-full transition-all duration-300 ease-out before:absolute before:inset-0 before:max-w-5xl before:mx-2 lg:before:mx-auto before:rounded-[26px] before:bg-white/95 before:backdrop-blur-md before:border before:border-slate-200/80 before:shadow-sm">
+        <nav class="relative max-w-5xl w-full flex flex-wrap md:flex-nowrap basis-full items-center justify-between py-2 ps-5 pe-2.5 md:py-1 mx-2 lg:mx-auto"
+             aria-label="Navigasi utama">
+            <div class="flex items-center">
+                <a href="#beranda" class="flex-none rounded-md text-xl inline-block font-semibold focus:outline-none focus:opacity-80" aria-label="DariTani">
+                    <x-logo variant="full" class="h-8 w-auto text-brand-500" />
                 </a>
             </div>
 
-            <!-- Mobile Hamburger Button -->
-            <button id="mobile-menu-btn" class="md:hidden text-slate-700 p-2 focus:outline-none" aria-label="Toggle Navigation">
-                <i class="fa-solid fa-bars-staggered text-2xl"></i>
-            </button>
-        </div>
-
-        <!-- Mobile Navigation Drawer -->
-        <div id="mobile-drawer" class="hidden md:hidden glass-card border-t border-emerald-100 px-6 py-6 space-y-4">
-            <a href="#beranda" class="block font-semibold text-brand-400 text-base" onclick="toggleMobileMenu()">Beranda</a>
-            <a href="#tentang" class="block text-slate-700 text-base" onclick="toggleMobileMenu()">Tentang Kami</a>
-            <a href="#fitur" class="block text-slate-700 text-base" onclick="toggleMobileMenu()">Fitur Utama</a>
-            <a href="#katalog" class="block text-slate-700 text-base" onclick="toggleMobileMenu()">Katalog</a>
-            <a href="#cara-kerja" class="block text-slate-700 text-base" onclick="toggleMobileMenu()">Cara Kerja</a>
-            <a href="#kemitraan" class="block text-slate-700 text-base" onclick="toggleMobileMenu()">Kemitraan Petani</a>
-            <a href="#faq" class="block text-slate-700 text-base" onclick="toggleMobileMenu()">FAQ</a>
-            <div class="pt-4 border-t border-slate-200 flex flex-col gap-3">
+            <!-- Right Button Group -->
+            <div class="flex items-center gap-2 md:order-3">
                 @auth
-                    @if (Auth::user()->role === 'farmer')
-                        <a href="{{ route('kebun-saya.index') }}" class="text-center font-semibold text-white bg-brand-400 py-3 rounded-xl shadow-md">Kebun Saya</a>
-                    @else
-                        <a href="{{ route('user.index') }}" class="text-center font-semibold text-white bg-brand-400 py-3 rounded-xl shadow-md">Dashboard Saya</a>
-                    @endif
+                    <a href="{{ Auth::user()->role === 'farmer' ? route('kebun-saya.index') : (Auth::user()->role === 'admin' ? route('admin.categories.index') : route('user.index')) }}"
+                       class="hidden sm:inline-flex py-2 px-3 items-center text-sm font-medium text-slate-700 hover:text-brand-400 focus:outline-none transition-colors">
+                        {{ Auth::user()->role === 'farmer' ? 'Kebun Saya' : 'Portal Saya' }}
+                    </a>
                 @else
-                    <a href="{{ route('login') }}" class="text-center font-semibold text-slate-800 bg-slate-100 py-3 rounded-xl">Masuk ke Akun</a>
+                    <a href="{{ route('login') }}"
+                       class="hidden sm:inline-flex py-2 px-3 items-center text-sm font-medium text-slate-700 hover:text-brand-400 focus:outline-none transition-colors">
+                        Masuk
+                    </a>
                 @endauth
-                <a href="#katalog" class="text-center font-semibold text-white bg-brand-400 py-3 rounded-xl shadow-md">Jelajahi Katalog Petani</a>
+
+                <a href="#katalog"
+                   class="py-2 px-4 inline-flex items-center gap-x-2 text-sm font-medium text-nowrap rounded-full bg-brand-400 text-white hover:bg-brand-500 focus:outline-none focus:bg-brand-500 transition-colors">
+                    Lihat Katalog
+                </a>
+
+                <div class="md:hidden">
+                    <button type="button"
+                            @click="mobileOpen = !mobileOpen"
+                            :aria-expanded="mobileOpen.toString()"
+                            aria-controls="floating-navbar-collapse"
+                            aria-label="Toggle navigasi"
+                            class="size-9 flex justify-center items-center text-sm font-semibold rounded-full bg-white border border-slate-200 text-slate-800 hover:bg-slate-100 focus:outline-none">
+                        <svg x-show="!mobileOpen" class="shrink-0 size-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <line x1="3" x2="21" y1="6" y2="6" />
+                            <line x1="3" x2="21" y1="12" y2="12" />
+                            <line x1="3" x2="21" y1="18" y2="18" />
+                        </svg>
+                        <svg x-show="mobileOpen" x-cloak class="shrink-0 size-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M18 6 6 18" />
+                            <path d="m6 6 12 12" />
+                        </svg>
+                    </button>
+                </div>
             </div>
-        </div>
+
+            <!-- Collapsible Nav Links -->
+            <div id="floating-navbar-collapse"
+                 x-show="mobileOpen"
+                 x-cloak
+                 x-transition:enter="transition ease-out duration-200"
+                 x-transition:enter-start="opacity-0 -translate-y-2"
+                 x-transition:enter-end="opacity-100 translate-y-0"
+                 x-transition:leave="transition ease-in duration-150"
+                 x-transition:leave-start="opacity-100 translate-y-0"
+                 x-transition:leave-end="opacity-0 -translate-y-2"
+                 class="basis-full grow md:!block md:w-auto md:basis-auto md:order-2 md:pe-4">
+                <div class="py-3 md:py-0 pe-2.5 md:pe-0 flex flex-col md:flex-row md:items-center md:justify-end gap-y-1 md:gap-y-0 md:gap-x-6 mt-2 md:mt-0 border-t border-slate-200/80 md:border-t-0">
+                    <a href="#beranda" @click="mobileOpen = false" class="py-2 md:py-4 text-sm text-slate-700 hover:text-brand-400 focus:outline-none focus:text-brand-400 transition-colors">
+                        Beranda
+                    </a>
+
+                    <a href="#katalog" @click="mobileOpen = false" class="py-2 md:py-4 text-sm text-slate-700 hover:text-brand-400 focus:outline-none focus:text-brand-400 transition-colors">
+                        Katalog
+                    </a>
+
+                    <!-- Tentang Dropdown -->
+                    <div class="relative"
+                         x-data="{ open: false }"
+                         @mouseenter="if (window.innerWidth >= 768) open = true"
+                         @mouseleave="if (window.innerWidth >= 768) open = false"
+                         @click.outside="open = false">
+                        <button type="button"
+                                @click="open = !open"
+                                :aria-expanded="open.toString()"
+                                aria-haspopup="menu"
+                                class="w-full md:w-auto py-2 md:py-4 flex items-center justify-between md:justify-start gap-1 text-sm text-slate-700 hover:text-brand-400 focus:outline-none focus:text-brand-400 transition-colors">
+                            <span>Tentang</span>
+                            <svg class="shrink-0 size-4 transition-transform duration-200" :class="open ? 'rotate-180' : ''" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="m6 9 6 6 6-6" />
+                            </svg>
+                        </button>
+
+                        <div x-show="open"
+                             x-cloak
+                             x-transition:enter="transition ease-out duration-150"
+                             x-transition:enter-start="opacity-0 translate-y-1"
+                             x-transition:enter-end="opacity-100 translate-y-0"
+                             x-transition:leave="transition ease-in duration-100"
+                             x-transition:leave-start="opacity-100 translate-y-0"
+                             x-transition:leave-end="opacity-0 translate-y-1"
+                             role="menu"
+                             class="md:absolute md:top-full md:left-0 md:w-52 md:bg-white md:border md:border-slate-200/80 md:rounded-2xl md:shadow-lg md:p-1.5 ps-3 space-y-0.5 z-50">
+                            <a href="#tentang" @click="open = false; mobileOpen = false" class="flex items-center gap-x-2 py-2 px-3 rounded-xl text-sm text-slate-700 hover:bg-slate-100 hover:text-brand-400 focus:outline-none">
+                                Tentang Kami
+                            </a>
+                            <a href="#fitur" @click="open = false; mobileOpen = false" class="flex items-center gap-x-2 py-2 px-3 rounded-xl text-sm text-slate-700 hover:bg-slate-100 hover:text-brand-400 focus:outline-none">
+                                Keunggulan
+                            </a>
+                            <a href="#cara-kerja" @click="open = false; mobileOpen = false" class="flex items-center gap-x-2 py-2 px-3 rounded-xl text-sm text-slate-700 hover:bg-slate-100 hover:text-brand-400 focus:outline-none">
+                                Cara Kerja
+                            </a>
+                            <a href="#faq" @click="open = false; mobileOpen = false" class="flex items-center gap-x-2 py-2 px-3 rounded-xl text-sm text-slate-700 hover:bg-slate-100 hover:text-brand-400 focus:outline-none">
+                                FAQ
+                            </a>
+                        </div>
+                    </div>
+
+                    <a href="#kemitraan" @click="mobileOpen = false" class="py-2 md:py-4 text-sm text-slate-700 hover:text-brand-400 focus:outline-none focus:text-brand-400 transition-colors">
+                        Mitra Petani
+                    </a>
+
+                    @guest
+                        <a href="{{ route('login') }}" @click="mobileOpen = false" class="sm:hidden py-2 text-sm font-medium text-brand-400">
+                            Masuk
+                        </a>
+                    @else
+                        <a href="{{ Auth::user()->role === 'farmer' ? route('kebun-saya.index') : (Auth::user()->role === 'admin' ? route('admin.categories.index') : route('user.index')) }}"
+                           @click="mobileOpen = false"
+                           class="sm:hidden py-2 text-sm font-medium text-brand-400">
+                            {{ Auth::user()->role === 'farmer' ? 'Kebun Saya' : 'Portal Saya' }}
+                        </a>
+                    @endguest
+                </div>
+            </div>
+        </nav>
     </header>
 
     <!-- HERO SECTION -->
-    <section id="beranda" class="hero-gradient relative pt-12 pb-20 lg:pt-20 lg:pb-32 overflow-hidden">
-        <!-- Abstract Background Glows -->
-        <div class="absolute top-1/4 left-10 w-96 h-96 bg-brand-200/40 rounded-full blur-3xl pointer-events-none"></div>
-        <div class="absolute bottom-10 right-10 w-80 h-80 bg-amber-200/30 rounded-full blur-3xl pointer-events-none"></div>
-
+    <section id="beranda" class="pt-24 pb-14 lg:pt-28 lg:pb-20">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
 
                 <!-- Left Hero Content -->
-                <div class="lg:col-span-7 space-y-8 text-center lg:text-left">
-                    <!-- Badge -->
-                    <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-brand-100 border border-brand-200 text-brand-500 text-xs sm:text-sm font-semibold shadow-sm">
-                        <span class="w-2.5 h-2.5 rounded-full bg-brand-300 animate-pulse"></span>
-                        <span>🌱 Katalog Digital Hasil Tani Malino</span>
-                        <i class="fa-solid fa-arrow-right text-xs text-brand-400"></i>
-                    </div>
-
-                    <!-- Headline -->
-                    <h1 class="font-heading font-extrabold text-4xl sm:text-5xl lg:text-6xl text-slate-900 leading-[1.15] tracking-tight">
-                        Menghubungkan Hasil Panen <span class="gradient-text">Petani Malino</span> Langsung ke Pelaku Usaha Makassar
-                    </h1>
-
-                    <!-- Paragraph -->
-                    <p class="text-slate-600 text-base sm:text-lg leading-relaxed max-w-2xl mx-auto lg:mx-0">
-                        DariTani.co.id adalah katalog digital yang mempertemukan petani hortikultura di Malino, Kabupaten Gowa langsung dengan pelaku usaha Horeka, pedagang, dan penjual sayur di Makassar — menampilkan informasi komoditas, musim panen, serta akses kontak langsung tanpa perantara tengkulak dan gratis untuk petani.
+                <div class="lg:col-span-6 space-y-6 text-left reveal" data-reveal-hero>
+                    <p class="text-xs font-semibold uppercase tracking-[0.16em] text-brand-500">
+                        Katalog Hasil Tani Malino, Kab. Gowa
                     </p>
 
-                    <!-- CTAs -->
-                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
-                        <a href="#katalog" class="w-full sm:w-auto text-center font-bold text-white bg-gradient-to-r from-brand-400 via-brand-300 to-emerald-600 px-8 py-4 rounded-2xl shadow-xl shadow-brand-400/30 hover:shadow-brand-400/50 hover:scale-[1.02] transition-all flex items-center justify-center gap-3 group">
-                            <span>Lihat Katalog Petani</span>
-                            <i class="fa-solid fa-arrow-right group-hover:translate-x-1 transition-transform"></i>
-                        </a>
-                        <button onclick="openVideoModal()" class="w-full sm:w-auto text-center font-semibold text-slate-700 bg-white border border-slate-200 hover:border-brand-200 px-7 py-4 rounded-2xl shadow-sm hover:bg-brand-100/50 transition-all flex items-center justify-center gap-3">
-                            <div class="w-8 h-8 rounded-full bg-brand-100 text-brand-400 flex items-center justify-center text-xs">
-                                <i class="fa-solid fa-play ml-0.5"></i>
-                            </div>
-                            <span>Lihat Cara Kerja Katalog</span>
-                        </button>
-                    </div>
+                    <h1 class="font-bold text-4xl sm:text-5xl lg:text-[3.25rem] text-slate-900 leading-[1.1] tracking-tight">
+                        Hasil Panen Segar <span class="text-brand-400">Petani Malino</span> untuk Usaha Makassar
+                    </h1>
 
-                    <!-- Trust Stats Footprint -->
-                    <div class="pt-6 border-t border-slate-200/80 grid grid-cols-3 gap-4 text-center lg:text-left">
-                        <div>
-                            <p class="font-heading font-extrabold text-2xl sm:text-3xl text-slate-900">70%+</p>
-                            <p class="text-xs text-slate-500 font-medium">Produksi Kentang Gowa dari Malino</p>
-                        </div>
-                        <div>
-                            <p class="font-heading font-extrabold text-2xl sm:text-3xl text-slate-900">Gratis</p>
-                            <p class="text-xs text-slate-500 font-medium">Untuk Semua Petani Mitra</p>
-                        </div>
-                        <div>
-                            <p class="font-heading font-extrabold text-2xl sm:text-3xl text-slate-900">0</p>
-                            <p class="text-xs text-slate-500 font-medium">Perantara Tengkulak</p>
-                        </div>
+                    <p class="text-slate-600 text-base sm:text-lg leading-relaxed max-w-[52ch]">
+                        Terhubung langsung dengan petani hortikultura Gowa tanpa tengkulak. Cek stok, harga kebun, dan kontak WhatsApp petani.
+                    </p>
+
+                    <div class="flex flex-wrap items-center gap-3 pt-1">
+                        <a href="#katalog"
+                           class="inline-flex items-center justify-center gap-2.5 font-semibold text-white bg-brand-400 hover:bg-brand-500 px-7 py-3.5 rounded-2xl shadow-sm active:scale-[0.98] transition-all">
+                            <span>Lihat Katalog Petani</span>
+                            <i class="fa-solid fa-arrow-right text-xs"></i>
+                        </a>
+                        <a href="#cara-kerja"
+                           class="inline-flex items-center justify-center font-semibold text-slate-800 bg-white border border-slate-300 hover:border-brand-400 px-6 py-3.5 rounded-2xl active:scale-[0.98] transition-all">
+                            Cara Kerja
+                        </a>
                     </div>
                 </div>
 
-                <!-- Right Hero Visual Showcase -->
-                <div class="lg:col-span-5 relative">
-                    <!-- Main Hero Image Container -->
-                    <div class="relative z-10 rounded-3xl overflow-hidden shadow-2xl shadow-slate-900/15 border-4 border-white bg-slate-100 group">
-                        <svg viewBox="0 0 500 560" class="w-full h-[420px] sm:h-[500px] object-cover group-hover:scale-105 transition-transform duration-700" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
-                            <defs>
-                                <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
-                                    <stop offset="0%" stop-color="#dcfce7"/>
-                                    <stop offset="100%" stop-color="#f0fdf4"/>
-                                </linearGradient>
-                            </defs>
-                            <rect width="500" height="560" fill="url(#skyGrad)"/>
-                            <circle cx="390" cy="110" r="55" fill="#fbbf24"/>
-                            <path d="M0 330 Q125 260 250 320 T500 300 V560 H0 Z" fill="#86efac"/>
-                            <path d="M0 390 Q140 330 280 380 T500 360 V560 H0 Z" fill="#4ade80"/>
-                            <path d="M0 460 Q150 410 300 450 T500 430 V560 H0 Z" fill="#22c55e"/>
-                            <g stroke="#15803d" stroke-width="4" stroke-linecap="round">
-                                <path d="M40 560 V500 M40 500 q10 -14 0 -26 M40 500 q-10 -14 0 -26"/>
-                                <path d="M110 560 V470 M110 470 q12 -16 0 -30 M110 470 q-12 -16 0 -30"/>
-                                <path d="M190 560 V495 M190 495 q10 -14 0 -26 M190 495 q-10 -14 0 -26"/>
-                                <path d="M300 560 V480 M300 480 q12 -16 0 -30 M300 480 q-12 -16 0 -30"/>
-                                <path d="M380 560 V500 M380 500 q10 -14 0 -26 M380 500 q-10 -14 0 -26"/>
-                                <path d="M450 560 V475 M450 475 q12 -16 0 -30 M450 475 q-12 -16 0 -30"/>
-                            </g>
-                            <ellipse cx="230" cy="555" rx="26" ry="14" fill="#d97706"/>
-                            <ellipse cx="230" cy="548" rx="20" ry="10" fill="#f59e0b"/>
-                        </svg>
-                        <div class="absolute inset-0 bg-gradient-to-t from-slate-900/70 via-transparent to-transparent"></div>
-
-                        <!-- Overlay Farm Badge -->
-                        <div class="absolute bottom-6 left-6 right-6 text-white glass-dark p-4 rounded-2xl">
-                            <div class="flex items-center justify-between mb-2">
-                                <div class="flex items-center gap-2">
-                                    <span class="w-3 h-3 rounded-full bg-emerald-400 animate-ping"></span>
-                                    <span class="text-xs font-bold uppercase tracking-wider text-emerald-300">Profil Petani Aktif</span>
-                                </div>
-                                <span class="text-[11px] bg-emerald-500/30 border border-emerald-400/40 px-2.5 py-0.5 rounded-full font-mono">Malino, Kab. Gowa</span>
-                            </div>
-                            <div class="grid grid-cols-3 gap-2 text-center pt-1 border-t border-white/10">
-                                <div>
-                                    <p class="text-[10px] text-slate-300">Komoditas</p>
-                                    <p class="font-bold text-sm text-emerald-400">Kentang</p>
-                                </div>
-                                <div>
-                                    <p class="text-[10px] text-slate-300">Update Stok</p>
-                                    <p class="font-bold text-sm text-amber-300">Berkala</p>
-                                </div>
-                                <div>
-                                    <p class="text-[10px] text-slate-300">Kontak</p>
-                                    <p class="font-bold text-sm text-emerald-400">Direct WA</p>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Floating Badge Top Left -->
-                    <div class="absolute -top-6 -left-6 z-20 glass-card p-4 rounded-2xl shadow-xl floating-anim hidden sm:flex items-center gap-3 max-w-[220px]">
-                        <div class="w-12 h-12 rounded-xl bg-amber-500/10 text-amber-600 flex items-center justify-center text-xl shrink-0">
-                            <i class="fa-solid fa-route"></i>
-                        </div>
-                        <div>
-                            <p class="font-bold text-xs text-slate-900">Langsung dari Petani</p>
-                            <p class="text-[10px] text-slate-500">Tanpa perantara tengkulak</p>
-                        </div>
-                    </div>
-
-                    <!-- Floating Badge Bottom Right -->
-                    <div class="absolute -bottom-6 -right-6 z-20 glass-card p-4 rounded-2xl shadow-xl hidden sm:flex items-center gap-3 max-w-[230px]">
-                        <div class="w-12 h-12 rounded-xl bg-brand-100 text-brand-400 flex items-center justify-center text-xl shrink-0">
-                            <i class="fa-solid fa-user"></i>
-                        </div>
-                        <div>
-                            <p class="font-bold text-xs text-slate-900">Petani Mitra</p>
-                            <p class="text-[10px] text-brand-400 font-semibold">Malino, Kab. Gowa</p>
-                        </div>
+                <!-- Right Hero Photography -->
+                <div class="lg:col-span-6 reveal reveal-delay-1" data-reveal-hero>
+                    <div class="rounded-2xl overflow-hidden shadow-lg border border-slate-200/80 bg-slate-100">
+                        <img src="{{ asset('images/hero_farmer_field.png') }}"
+                             alt="Lahan pertanian dataran tinggi Malino dengan petani memanen sayuran segar"
+                             class="w-full h-[160px] sm:h-[240px] lg:h-[360px] object-cover">
                     </div>
                 </div>
 
             </div>
         </div>
     </section>
+    </div>
 
     <!-- STATS COUNTER BAR -->
-    <section class="bg-brand-500 text-white py-10 relative overflow-hidden">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <section class="bg-white border-y border-slate-200/80 py-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 reveal">
             <div class="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
-                <div class="p-4 border-r border-brand-500 last:border-0">
-                    <div class="text-brand-300 text-3xl font-extrabold font-heading mb-1">70%+</div>
-                    <div class="text-xs sm:text-sm text-brand-200">Produksi Kentang Gowa dari Malino</div>
+                <div class="px-4 md:border-r md:border-slate-200">
+                    <div class="text-brand-400 text-3xl sm:text-4xl font-extrabold font-heading mb-1">70%+</div>
+                    <div class="text-xs font-medium uppercase tracking-wider text-slate-500">Produksi Kentang Gowa</div>
                 </div>
-                <div class="p-4 border-r border-brand-500 last:border-0">
-                    <div class="text-amber-400 text-3xl font-extrabold font-heading mb-1">5</div>
-                    <div class="text-xs sm:text-sm text-brand-200">Komoditas Unggulan Malino</div>
+                <div class="px-4 md:border-r md:border-slate-200">
+                    <div class="text-slate-900 text-3xl sm:text-4xl font-extrabold font-heading mb-1">5+</div>
+                    <div class="text-xs font-medium uppercase tracking-wider text-slate-500">Komoditas Unggulan</div>
                 </div>
-                <div class="p-4 border-r border-brand-500 last:border-0">
-                    <div class="text-brand-300 text-3xl font-extrabold font-heading mb-1">Gratis</div>
-                    <div class="text-xs sm:text-sm text-brand-200">Untuk Petani, Selamanya</div>
+                <div class="px-4 md:border-r md:border-slate-200">
+                    <div class="text-brand-400 text-3xl sm:text-4xl font-extrabold font-heading mb-1">Gratis</div>
+                    <div class="text-xs font-medium uppercase tracking-wider text-slate-500">Untuk Petani Mitra</div>
                 </div>
-                <div class="p-4">
-                    <div class="text-amber-400 text-3xl font-extrabold font-heading mb-1">Direct Contact</div>
-                    <div class="text-xs sm:text-sm text-brand-200">Kontak Langsung ke Petani</div>
+                <div class="px-4">
+                    <div class="text-slate-900 text-3xl sm:text-4xl font-extrabold font-heading mb-1">Direct WA</div>
+                    <div class="text-xs font-medium uppercase tracking-wider text-slate-500">Kontak Tanpa Perantara</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- KEUNGGULAN SECTION (01-04 Editorial Grid) -->
+    <section id="fitur" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="max-w-2xl mb-12 space-y-3 reveal">
+                <h2 class="font-heading font-extrabold text-3xl sm:text-4xl text-slate-900 tracking-tight">
+                    Mengapa Memilih <span class="text-brand-400">DariTani?</span>
+                </h2>
+                <p class="text-slate-600 text-base leading-relaxed">
+                    Empat fungsi utama katalog digital yang menghubungkan hasil panen Malino langsung ke pelaku usaha Makassar.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 reveal">
+                <div class="relative p-7 rounded-2xl bg-slate-50/70 border border-slate-200/80 hover:border-brand-300 transition-colors">
+                    <span class="absolute top-4 right-5 font-heading font-extrabold text-4xl text-slate-200/80 select-none">01</span>
+                    <div class="w-11 h-11 rounded-xl bg-brand-400/10 text-brand-400 flex items-center justify-center text-lg mb-5">
+                        <i class="fa-solid fa-wheat-awn"></i>
+                    </div>
+                    <h3 class="font-heading font-bold text-lg text-slate-900 mb-2">Katalog Produk Segar</h3>
+                    <p class="text-slate-600 text-sm leading-relaxed">
+                        Info komoditas, estimasi harga kebun per kg, stok, dan lokasi panen diperbarui berkala.
+                    </p>
+                </div>
+
+                <div class="relative p-7 rounded-2xl bg-slate-50/70 border border-slate-200/80 hover:border-brand-300 transition-colors">
+                    <span class="absolute top-4 right-5 font-heading font-extrabold text-4xl text-slate-200/80 select-none">02</span>
+                    <div class="w-11 h-11 rounded-xl bg-brand-400/10 text-brand-400 flex items-center justify-center text-lg mb-5">
+                        <i class="fa-solid fa-address-card"></i>
+                    </div>
+                    <h3 class="font-heading font-bold text-lg text-slate-900 mb-2">Profil Kebun Transparan</h3>
+                    <p class="text-slate-600 text-sm leading-relaxed">
+                        Setiap petani mitra punya profil kebun sendiri sehingga asal komoditas jelas dan tepercaya.
+                    </p>
+                </div>
+
+                <div class="relative p-7 rounded-2xl bg-slate-50/70 border border-slate-200/80 hover:border-brand-300 transition-colors">
+                    <span class="absolute top-4 right-5 font-heading font-extrabold text-4xl text-slate-200/80 select-none">03</span>
+                    <div class="w-11 h-11 rounded-xl bg-brand-400/10 text-brand-400 flex items-center justify-center text-lg mb-5">
+                        <i class="fa-brands fa-whatsapp"></i>
+                    </div>
+                    <h3 class="font-heading font-bold text-lg text-slate-900 mb-2">Kontak Direct WhatsApp</h3>
+                    <p class="text-slate-600 text-sm leading-relaxed">
+                        Klik Hubungi Petani untuk langsung terhubung ke WhatsApp petani tanpa perantara tengkulak.
+                    </p>
+                </div>
+
+                <div class="relative p-7 rounded-2xl bg-slate-50/70 border border-slate-200/80 hover:border-brand-300 transition-colors">
+                    <span class="absolute top-4 right-5 font-heading font-extrabold text-4xl text-slate-200/80 select-none">04</span>
+                    <div class="w-11 h-11 rounded-xl bg-brand-400/10 text-brand-400 flex items-center justify-center text-lg mb-5">
+                        <i class="fa-solid fa-hand-holding-heart"></i>
+                    </div>
+                    <h3 class="font-heading font-bold text-lg text-slate-900 mb-2">Gratis untuk Petani</h3>
+                    <p class="text-slate-600 text-sm leading-relaxed">
+                        Petani menampilkan komoditas dan menerima inkuiri pasokan HOREKA tanpa biaya platform.
+                    </p>
                 </div>
             </div>
         </div>
     </section>
 
     <!-- ABOUT SECTION -->
-    <section id="tentang" class="py-20 bg-slate-50">
+    <section id="tentang" class="py-20 bg-slate-50 border-t border-slate-200/70">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-                <!-- Left Image Collage -->
-                <div class="lg:col-span-6 relative">
-                    <div class="relative z-10 rounded-3xl overflow-hidden shadow-xl border-4 border-white">
-                        <svg viewBox="0 0 400 380" class="w-full h-[380px] object-cover" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
-                            <rect width="400" height="380" fill="#f0fdf4"/>
-                            <circle cx="120" cy="150" r="60" fill="#ef4444"/>
-                            <path d="M120 90 q10 -18 26 -14" stroke="#16a34a" stroke-width="6" fill="none" stroke-linecap="round"/>
-                            <ellipse cx="230" cy="160" rx="46" ry="58" fill="#f59e0b"/>
-                            <path d="M230 102 q8 -16 -6 -24" stroke="#16a34a" stroke-width="6" fill="none" stroke-linecap="round"/>
-                            <path d="M300 130 q30 -10 30 34 q0 44 -30 34 q-30 -10 -30 -34 q0 -44 30 -34 Z" fill="#f97316"/>
-                            <path d="M300 128 v-26 M292 108 q8 -6 8 -18 M308 108 q-8 -6 -8 -18" stroke="#16a34a" stroke-width="5" fill="none" stroke-linecap="round"/>
-                            <path d="M40 220 h320 l-26 130 q-2 12 -14 12 H80 q-12 0 -14 -12 Z" fill="#c9975b"/>
-                            <path d="M52 250 h296 M46 280 h308 M42 310 h316" stroke="#a9773f" stroke-width="6" opacity="0.6"/>
-                            <path d="M40 220 h320 l6 -22 h-332 Z" fill="#dba86b"/>
-                        </svg>
+                <div class="lg:col-span-6 relative reveal">
+                    <div class="rounded-2xl overflow-hidden shadow-lg border border-slate-200 bg-white">
+                        <img src="{{ asset('images/fresh_produce_basket.png') }}"
+                             alt="Keranjang hasil panen sayuran segar petani Malino"
+                             loading="lazy" decoding="async"
+                             class="w-full h-[360px] object-cover">
                     </div>
-                    <div class="absolute -bottom-8 -left-6 z-20 w-3/5 rounded-2xl overflow-hidden shadow-2xl border-4 border-white hidden sm:block">
-                        <svg viewBox="0 0 300 192" class="w-full h-48 object-cover" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
-                            <rect width="300" height="192" fill="#16a34a"/>
-                            <circle cx="150" cy="60" r="30" fill="#fbbf24" opacity="0.9"/>
-                            <path d="M150 96 q-46 0 -50 70 h100 q-4 -70 -50 -70 Z" fill="#0B2B18"/>
-                            <path d="M115 60 q35 -22 70 0 q0 -30 -35 -30 q-35 0 -35 30 Z" fill="#166534"/>
-                            <path d="M170 150 q14 -20 30 -18" stroke="#4ade80" stroke-width="6" fill="none" stroke-linecap="round"/>
-                            <circle cx="205" cy="128" r="9" fill="#f59e0b"/>
-                        </svg>
+                    <div class="hidden sm:block absolute -bottom-6 -right-4 w-56 rounded-2xl overflow-hidden shadow-xl border-4 border-white bg-white">
+                        <img src="{{ asset('images/happy_indonesian_farmer.png') }}"
+                             alt="Petani mitra DariTani di Malino"
+                             loading="lazy" decoding="async"
+                             class="w-full h-36 object-cover">
                     </div>
                 </div>
 
-                <!-- Right Text -->
-                <div class="lg:col-span-6 space-y-6">
-                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-brand-100 text-brand-500 text-xs font-bold uppercase tracking-wider">
-                        Tentang DariTani.co.id
-                    </div>
+                <div class="lg:col-span-6 space-y-5 reveal reveal-delay-1">
                     <h2 class="font-heading font-extrabold text-3xl sm:text-4xl text-slate-900 leading-tight">
-                        Solusi Rantai Pasok yang Adil untuk Petani Malino dan Pelaku Usaha Makassar
+                        Rantai Pasok Adil untuk Petani Malino dan Pelaku Usaha Makassar
                     </h2>
                     <p class="text-slate-600 leading-relaxed">
-                        Petani di kawasan Malino, Kabupaten Gowa seringkali dihadapkan pada tengkulak dan rantai distribusi yang panjang. Akibatnya, harga jual di tingkat petani tertekan, sementara pembeli sulit mendapat pasokan segar dengan harga yang kompetitif.
+                        Petani di Malino, Kabupaten Gowa kerap menghadapi rantai distribusi panjang yang menekan harga jual di tingkat kebun, sementara pembeli HOREKA di Makassar kesulitan mendapat pasokan segar yang konsisten.
                     </p>
                     <p class="text-slate-600 leading-relaxed">
-                        <strong>DariTani.co.id hadir sebagai katalog digital</strong> yang mempertemukan petani Malino secara langsung dengan pelaku usaha Horeka dan pedagang di Makassar. Setelah melihat katalog dan profil komoditas, pelaku usaha HOREKA dapat langsung menghubungi petani via WhatsApp atau telepon untuk berdiskusi dan bernegosiasi — tanpa perantara platform, dan tanpa dipungut biaya dari petani.
+                        <strong>DariTani.co.id</strong> hadir sebagai e-catalog digital: pelaku usaha melihat komoditas, estimasi harga, dan jadwal panen, lalu menghubungi petani langsung via WhatsApp untuk negosiasi pasokan.
                     </p>
-                    <div class="grid grid-cols-2 gap-4 pt-2">
-                        <div class="flex items-start gap-3 p-3 rounded-xl bg-white border border-slate-200">
-                            <i class="fa-solid fa-address-book text-brand-400 text-xl mt-1"></i>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
+                        <div class="flex items-start gap-3 p-4 rounded-2xl bg-white border border-slate-200">
+                            <i class="fa-solid fa-address-book text-brand-400 text-lg mt-0.5"></i>
                             <div>
                                 <h4 class="font-bold text-sm text-slate-900">Kontak Direct Petani</h4>
-                                <p class="text-xs text-slate-500">Hubungi langsung petani tanpa perantara tengkulak.</p>
+                                <p class="text-xs text-slate-500 mt-0.5">Negosiasi langsung tanpa perantara tengkulak.</p>
                             </div>
                         </div>
-                        <div class="flex items-start gap-3 p-3 rounded-xl bg-white border border-slate-200">
-                            <i class="fa-solid fa-calendar-days text-brand-400 text-xl mt-1"></i>
+                        <div class="flex items-start gap-3 p-4 rounded-2xl bg-white border border-slate-200">
+                            <i class="fa-solid fa-calendar-days text-brand-400 text-lg mt-0.5"></i>
                             <div>
-                                <h4 class="font-bold text-sm text-slate-900">Info Musiman Panen</h4>
-                                <p class="text-xs text-slate-500">Ketahui jadwal & prediksi panen secara langsung.</p>
+                                <h4 class="font-bold text-sm text-slate-900">Info Musim Panen</h4>
+                                <p class="text-xs text-slate-500 mt-0.5">Rencanakan pasokan rutin restoran dan pasar.</p>
                             </div>
                         </div>
                     </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- FEATURES SECTION -->
-    <section id="fitur" class="py-20 bg-white">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center max-w-3xl mx-auto mb-16 space-y-4">
-                <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-brand-100 text-brand-500 text-xs font-bold uppercase tracking-wider">
-                    Keunggulan Platform
-                </div>
-                <h2 class="font-heading font-extrabold text-3xl sm:text-4xl text-slate-900">
-                    Mengapa Memilih DariTani.co.id?
-                </h2>
-                <p class="text-slate-600 text-base">
-                    Empat fungsi utama yang saling terhubung untuk mendukung kelancaran ekosistem perdagangan digital petani Malino.
-                </p>
-            </div>
-
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-                <!-- Feature Card 1 -->
-                <div class="p-8 rounded-3xl bg-slate-50 border border-slate-200/80 hover:border-brand-200 hover:shadow-xl hover:shadow-brand-400/10 hover:-translate-y-1 transition-all group">
-                    <div class="w-14 h-14 rounded-2xl bg-brand-400 text-white flex items-center justify-center text-2xl mb-6 shadow-md shadow-brand-400/30 group-hover:scale-110 transition-transform">
-                        <i class="fa-solid fa-wheat-awn"></i>
-                    </div>
-                    <h3 class="font-heading font-bold text-xl text-slate-900 mb-3">Katalog Produk Segar</h3>
-                    <p class="text-slate-600 text-sm leading-relaxed">
-                        Menampilkan hasil panen petani Malino lengkap dengan harga dan lokasi kebun, diperbarui secara berkala.
-                    </p>
-                </div>
-
-                <!-- Feature Card 2 -->
-                <div class="p-8 rounded-3xl bg-slate-50 border border-slate-200/80 hover:border-brand-200 hover:shadow-xl hover:shadow-brand-400/10 hover:-translate-y-1 transition-all group">
-                    <div class="w-14 h-14 rounded-2xl bg-amber-500 text-white flex items-center justify-center text-2xl mb-6 shadow-md shadow-amber-500/30 group-hover:scale-110 transition-transform">
-                        <i class="fa-solid fa-address-card"></i>
-                    </div>
-                    <h3 class="font-heading font-bold text-xl text-slate-900 mb-3">Profil Petani Mitra</h3>
-                    <p class="text-slate-600 text-sm leading-relaxed">
-                        Setiap petani punya halaman profil sendiri untuk menampilkan produk dan informasi kebun secara transparan.
-                    </p>
-                </div>
-
-                <!-- Feature Card 3 -->
-                <div class="p-8 rounded-3xl bg-slate-50 border border-slate-200/80 hover:border-brand-200 hover:shadow-xl hover:shadow-brand-400/10 hover:-translate-y-1 transition-all group">
-                    <div class="w-14 h-14 rounded-2xl bg-emerald-600 text-white flex items-center justify-center text-2xl mb-6 shadow-md shadow-emerald-600/30 group-hover:scale-110 transition-transform">
-                        <i class="fa-brands fa-whatsapp"></i>
-                    </div>
-                    <h3 class="font-heading font-bold text-xl text-slate-900 mb-3">Kontak Direct via WhatsApp</h3>
-                    <p class="text-slate-600 text-sm leading-relaxed">
-                        Pilih produk atau profil petani, klik "Hubungi Petani", Anda langsung terhubung ke nomor WhatsApp petani untuk berdiskusi & bernegosiasi.
-                    </p>
-                </div>
-
-                <!-- Feature Card 4 -->
-                <div class="p-8 rounded-3xl bg-slate-50 border border-slate-200/80 hover:border-brand-200 hover:shadow-xl hover:shadow-brand-400/10 hover:-translate-y-1 transition-all group">
-                    <div class="w-14 h-14 rounded-2xl bg-indigo-600 text-white flex items-center justify-center text-2xl mb-6 shadow-md shadow-indigo-600/30 group-hover:scale-110 transition-transform">
-                        <i class="fa-solid fa-calendar-days"></i>
-                    </div>
-                    <h3 class="font-heading font-bold text-xl text-slate-900 mb-3">Info Musiman & Jadwal Panen</h3>
-                    <p class="text-slate-600 text-sm leading-relaxed">
-                        Bantu pelaku usaha merencanakan kebutuhan pasokan dengan info musim panen yang diperbarui berkala.
-                    </p>
-                </div>
-
-                <!-- Feature Card 5 -->
-                <div class="p-8 rounded-3xl bg-slate-50 border border-slate-200/80 hover:border-brand-200 hover:shadow-xl hover:shadow-brand-400/10 hover:-translate-y-1 transition-all group">
-                    <div class="w-14 h-14 rounded-2xl bg-rose-600 text-white flex items-center justify-center text-2xl mb-6 shadow-md shadow-rose-600/30 group-hover:scale-110 transition-transform">
-                        <i class="fa-solid fa-store"></i>
-                    </div>
-                    <h3 class="font-heading font-bold text-xl text-slate-900 mb-3">Fokus Pasar Horeka Makassar</h3>
-                    <p class="text-slate-600 text-sm leading-relaxed">
-                        Dirancang khusus menjangkau hotel, restoran, kafe, dan pedagang sayur di Makassar yang butuh pasokan segar rutin.
-                    </p>
-                </div>
-
-                <!-- Feature Card 6 -->
-                <div class="p-8 rounded-3xl bg-slate-50 border border-slate-200/80 hover:border-brand-200 hover:shadow-xl hover:shadow-brand-400/10 hover:-translate-y-1 transition-all group">
-                    <div class="w-14 h-14 rounded-2xl bg-teal-600 text-white flex items-center justify-center text-2xl mb-6 shadow-md shadow-teal-600/30 group-hover:scale-110 transition-transform">
-                        <i class="fa-solid fa-hand-holding-heart"></i>
-                    </div>
-                    <h3 class="font-heading font-bold text-xl text-slate-900 mb-3">Gratis untuk Petani</h3>
-                    <p class="text-slate-600 text-sm leading-relaxed">
-                        Petani dapat mendaftar dan menampilkan produknya di katalog tanpa dipungut biaya sama sekali.
-                    </p>
                 </div>
             </div>
         </div>
     </section>
 
     <!-- CARA KERJA SECTION -->
-    <section id="cara-kerja" class="py-20 bg-brand-300 text-white relative overflow-hidden">
-        <!-- Ambient background particles -->
-        <div class="absolute -top-32 -right-32 w-96 h-96 bg-brand-300/20 rounded-full blur-3xl pointer-events-none"></div>
-        <div class="absolute -bottom-32 -left-32 w-96 h-96 bg-amber-500/15 rounded-full blur-3xl pointer-events-none"></div>
-
+    <section id="cara-kerja" class="py-20 bg-white border-t border-slate-200/70">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center max-w-3xl mx-auto mb-16 space-y-4">
-                <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-brand-500 text-brand-200 border border-brand-400 text-xs font-bold uppercase tracking-wider">
-                    🌱 Cara Kerja Katalog DariTani
-                </div>
-                <h2 class="font-heading font-extrabold text-3xl sm:text-4xl text-white leading-tight">
-                    Empat Langkah Mudah Terhubung dengan Petani Malino
+            <div class="max-w-2xl mb-12 space-y-3 reveal">
+                <h2 class="font-heading font-extrabold text-3xl sm:text-4xl text-slate-900 tracking-tight">
+                    Cara Kerja E-Catalog DariTani
                 </h2>
-                <p class="text-brand-200/90 text-base leading-relaxed">
-                    Tanpa sistem checkout atau keranjang belanja — murni direktori katalog untuk mempertemukan pembeli HOREKA langsung dengan petani mitra Malino.
+                <p class="text-slate-600 text-base leading-relaxed">
+                    Direktori katalog untuk mempertemukan pembeli HOREKA langsung dengan petani mitra Malino dalam empat langkah.
                 </p>
             </div>
 
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-                <!-- Step 1 -->
-                <div class="glass-dark rounded-3xl p-6 border border-white/15 relative">
-                    <span class="absolute -top-4 -left-2 font-heading font-extrabold text-5xl text-white/10">1</span>
-                    <div class="w-12 h-12 rounded-2xl bg-brand-400 text-white flex items-center justify-center text-xl mb-4 relative z-10">
-                        <i class="fa-solid fa-magnifying-glass"></i>
-                    </div>
-                    <h3 class="font-bold text-base text-white mb-2 relative z-10">Jelajahi Katalog</h3>
-                    <p class="text-xs text-brand-200/90 leading-relaxed relative z-10">Lihat profil komoditas segar petani Malino, lokasi kebun, dan perkiraan jadwal panen.</p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 reveal">
+                <div class="p-6 rounded-2xl bg-white border border-slate-200">
+                    <span class="inline-block text-xs font-bold text-brand-400 bg-brand-400/10 px-2.5 py-1 rounded-full mb-4">Langkah 1</span>
+                    <h3 class="font-bold text-base text-slate-900 mb-2">Jelajahi Katalog</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed">Lihat komoditas segar petani Malino, lokasi kebun, dan estimasi harga per kg.</p>
                 </div>
 
-                <!-- Step 2 -->
-                <div class="glass-dark rounded-3xl p-6 border border-white/15 relative">
-                    <span class="absolute -top-4 -left-2 font-heading font-extrabold text-5xl text-white/10">2</span>
-                    <div class="w-12 h-12 rounded-2xl bg-amber-500 text-white flex items-center justify-center text-xl mb-4 relative z-10">
-                        <i class="fa-solid fa-address-card"></i>
-                    </div>
-                    <h3 class="font-bold text-base text-white mb-2 relative z-10">Pilih Komoditas</h3>
-                    <p class="text-xs text-brand-200/90 leading-relaxed relative z-10">Klik "Hubungi Petani" pada komoditas yang Anda butuhkan untuk melihat opsi kontak.</p>
+                <div class="p-6 rounded-2xl bg-white border border-slate-200">
+                    <span class="inline-block text-xs font-bold text-brand-400 bg-brand-400/10 px-2.5 py-1 rounded-full mb-4">Langkah 2</span>
+                    <h3 class="font-bold text-base text-slate-900 mb-2">Pilih Komoditas</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed">Klik Hubungi Petani pada komoditas yang dibutuhkan untuk menyiapkan pesan inkuiri.</p>
                 </div>
 
-                <!-- Step 3 -->
-                <div class="glass-dark rounded-3xl p-6 border border-white/15 relative">
-                    <span class="absolute -top-4 -left-2 font-heading font-extrabold text-5xl text-white/10">3</span>
-                    <div class="w-12 h-12 rounded-2xl bg-emerald-600 text-white flex items-center justify-center text-xl mb-4 relative z-10">
-                        <i class="fa-brands fa-whatsapp"></i>
-                    </div>
-                    <h3 class="font-bold text-base text-white mb-2 relative z-10">Terhubung via WhatsApp</h3>
-                    <p class="text-xs text-brand-200/90 leading-relaxed relative z-10">Buka percakapan langsung ke WhatsApp petani mitra dengan pesan inkuiri otomatis.</p>
+                <div class="p-6 rounded-2xl bg-white border border-slate-200">
+                    <span class="inline-block text-xs font-bold text-brand-400 bg-brand-400/10 px-2.5 py-1 rounded-full mb-4">Langkah 3</span>
+                    <h3 class="font-bold text-base text-slate-900 mb-2">Terhubung via WhatsApp</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed">Buka percakapan langsung ke WhatsApp petani mitra dengan detail komoditas terisi.</p>
                 </div>
 
-                <!-- Step 4 -->
-                <div class="glass-dark rounded-3xl p-6 border border-white/15 relative">
-                    <span class="absolute -top-4 -left-2 font-heading font-extrabold text-5xl text-white/10">4</span>
-                    <div class="w-12 h-12 rounded-2xl bg-indigo-600 text-white flex items-center justify-center text-xl mb-4 relative z-10">
-                        <i class="fa-solid fa-handshake"></i>
-                    </div>
-                    <h3 class="font-bold text-base text-white mb-2 relative z-10">Negosiasi Direct</h3>
-                    <p class="text-xs text-brand-200/90 leading-relaxed relative z-10">Diskusikan kuantitas, kesepakatan harga adil, dan mekanisme pengiriman langsung dengan petani.</p>
+                <div class="p-6 rounded-2xl bg-white border border-slate-200">
+                    <span class="inline-block text-xs font-bold text-brand-400 bg-brand-400/10 px-2.5 py-1 rounded-full mb-4">Langkah 4</span>
+                    <h3 class="font-bold text-base text-slate-900 mb-2">Negosiasi Direct</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed">Sepakati kuantitas, harga adil, dan jadwal pengiriman langsung bersama petani.</p>
                 </div>
             </div>
         </div>
     </section>
 
     <!-- PRODUCE CATALOG SECTION -->
-    <section id="katalog" class="py-20 bg-slate-50">
+    <section id="katalog" class="py-20 bg-slate-50 border-t border-slate-200/70">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center max-w-3xl mx-auto mb-12 space-y-4">
-                <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-brand-100 text-brand-500 text-xs font-bold uppercase tracking-wider">
-                    Katalog Hasil Tani Malino
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10 reveal">
+                <div class="space-y-2">
+                    <h2 class="font-heading font-extrabold text-3xl sm:text-4xl text-slate-900 tracking-tight">
+                        Katalog Komoditas Hasil Panen Malino
+                    </h2>
+                    <p class="text-slate-600 text-base max-w-2xl">
+                        Pilih komoditas sesuai kebutuhan usaha Anda, lalu hubungi petani mitra langsung via WhatsApp.
+                    </p>
                 </div>
-                <h2 class="font-heading font-extrabold text-3xl sm:text-4xl text-slate-900">
-                    Katalog Komoditas Hasil Panen Malino
-                </h2>
-                <p class="text-slate-600 text-base">
-                    Jelajahi hasil tani Malino, lihat estimasi harga & lokasi kebun, lalu hubungi petani mitra langsung via WhatsApp.
-                </p>
+                <a href="{{ route('login') }}" class="inline-flex items-center gap-2 text-sm font-semibold text-brand-400 hover:text-brand-500 shrink-0">
+                    <span>Masuk Portal Katalog</span>
+                    <i class="fa-solid fa-arrow-right text-xs"></i>
+                </a>
             </div>
 
             <!-- Category Filter Tabs -->
-            <div class="flex flex-wrap justify-center items-center gap-3 mb-12" id="category-tabs">
-                <button onclick="filterCatalog('all', this)" class="category-btn active px-5 py-2.5 rounded-2xl font-semibold text-sm bg-brand-400 text-white shadow-md shadow-brand-400/20 transition-all">
-                    🌱 Semua Produk
+            <div class="flex flex-wrap items-center gap-2.5 mb-10" id="category-tabs">
+                <button onclick="filterCatalog('all', this)" class="category-btn active px-5 py-2.5 rounded-full font-semibold text-sm bg-brand-400 text-white shadow-sm transition-all">
+                    Semua Produk
                 </button>
                 @foreach ($categories as $cat)
-                    <button onclick="filterCatalog('cat-{{ $cat->id_category }}', this)" class="category-btn px-5 py-2.5 rounded-2xl font-semibold text-sm bg-white text-slate-700 border border-slate-200 hover:bg-brand-100 transition-all">
+                    <button onclick="filterCatalog('cat-{{ $cat->id_category }}', this)" class="category-btn px-5 py-2.5 rounded-full font-semibold text-sm bg-white text-slate-700 border border-slate-200 hover:border-brand-300 transition-all">
                         {{ $cat->name_category }}
                     </button>
                 @endforeach
             </div>
 
             <!-- Product Grid -->
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8" id="product-grid">
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 reveal" id="product-grid">
                 @forelse ($products as $product)
                     @php
                         $farm = $product->farm;
@@ -569,7 +440,7 @@
                             $waDigits = '62' . substr($waDigits, 1);
                         }
                     @endphp
-                    <div class="product-item cat-{{ $product->id_category }} bg-white rounded-3xl overflow-hidden border border-slate-200 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all flex flex-col justify-between">
+                    <div class="product-item cat-{{ $product->id_category }} bg-white rounded-2xl overflow-hidden border border-slate-200 hover:border-brand-300 hover:shadow-lg transition-all flex flex-col justify-between">
                         <div>
                             <div class="relative h-52 bg-slate-100 overflow-hidden group">
                                 @if ($product->product_image)
@@ -577,191 +448,166 @@
                                          alt="{{ $product->product_name }}"
                                          class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
                                 @else
-                                    <div class="w-full h-full flex items-center justify-center bg-gradient-to-br from-brand-100/40 via-emerald-50 to-slate-100 text-brand-400">
-                                        <i class="fa-solid fa-seedling text-5xl opacity-60 group-hover:scale-110 transition-transform duration-500"></i>
+                                    <div class="w-full h-full flex items-center justify-center bg-slate-100 text-brand-400">
+                                        <i class="fa-solid fa-seedling text-5xl opacity-60"></i>
                                     </div>
                                 @endif
-                                <span class="absolute top-4 left-4 bg-brand-400 text-white text-[11px] font-bold px-3 py-1 rounded-full shadow">
+                                <span class="absolute top-3.5 left-3.5 bg-brand-400 text-white text-[11px] font-bold px-3 py-1 rounded-full">
                                     {{ $product->category?->name_category ?? 'Komoditas' }}
                                 </span>
                                 @if ($product->stock_qty > 0)
-                                    <span class="absolute top-4 right-4 bg-white/90 backdrop-blur-xs text-slate-700 text-[10px] font-semibold px-2.5 py-1 rounded-full shadow-xs">
+                                    <span class="absolute top-3.5 right-3.5 bg-white/95 text-slate-700 text-[11px] font-semibold px-2.5 py-1 rounded-full border border-slate-200/80">
                                         Stok: {{ (int) $product->stock_qty }} kg
                                     </span>
                                 @endif
                             </div>
-                            <div class="p-6">
-                                <div class="flex items-center gap-2 text-xs text-slate-500 mb-2">
+                            <div class="p-5">
+                                <div class="flex items-center gap-2 text-xs text-slate-500 mb-1.5">
                                     <i class="fa-solid fa-location-dot text-brand-400"></i>
                                     <span>{{ $farmLocation }}</span>
-                                    <span class="mx-1">•</span>
-                                    <span class="text-emerald-700 font-semibold truncate">{{ $farm?->name_farm ?? 'Kebun Mitra' }}</span>
+                                    <span>•</span>
+                                    <span class="text-brand-500 font-semibold truncate">{{ $farm?->name_farm ?? 'Kebun Mitra' }}</span>
                                 </div>
                                 <h3 class="font-heading font-bold text-lg text-slate-900 mb-1">{{ $product->product_name }}</h3>
-                                <p class="text-xs text-slate-500 mb-4 line-clamp-2">
+                                <p class="text-xs text-slate-500 line-clamp-2">
                                     {{ $product->description ?? 'Hasil tani segar berkualitas langsung dari kebun petani mitra di Malino.' }}
                                 </p>
                             </div>
                         </div>
-                        <div class="px-6 pb-6 pt-2 border-t border-slate-100 flex items-center justify-between gap-3">
+                        <div class="px-5 pb-5 pt-3 border-t border-slate-100 flex items-center justify-between gap-3">
                             <div>
-                                <span class="text-xs text-slate-400 block">Estimasi Harga per 1 kg</span>
-                                <span class="font-heading font-extrabold text-xl text-slate-900">
+                                <span class="text-[11px] text-slate-400 block">Estimasi Harga / kg</span>
+                                <span class="font-heading font-extrabold text-lg text-slate-900">
                                     Rp {{ number_format($product->price_per_kg, 0, ',', '.') }}
                                 </span>
                             </div>
                             <button type="button"
                                     onclick="openContactModal({{ json_encode($product->product_name) }}, {{ (int) $product->price_per_kg }}, {{ json_encode($farmDisplayName) }}, {{ json_encode($farmerName) }}, {{ json_encode($waDigits) }})"
-                                    class="bg-brand-400 hover:bg-brand-500 text-white px-4 py-2.5 rounded-2xl shadow-md shadow-brand-400/20 transition-all text-xs font-bold flex items-center gap-2 shrink-0">
+                                    class="bg-brand-400 hover:bg-brand-500 text-white px-4 py-2.5 rounded-full transition-colors text-xs font-semibold flex items-center gap-2 shrink-0">
                                 <i class="fa-brands fa-whatsapp text-sm"></i> Hubungi Petani
                             </button>
                         </div>
                     </div>
                 @empty
-                    <div class="col-span-full py-16 text-center bg-white rounded-3xl border border-dashed border-slate-200 p-8">
+                    <div class="col-span-full py-16 text-center bg-white rounded-2xl border border-dashed border-slate-200 p-8">
                         <i class="fa-solid fa-leaf text-4xl text-slate-300 mb-3 block"></i>
                         <p class="font-heading font-bold text-slate-700 text-base mb-1">Belum ada komoditas hasil panen</p>
                         <p class="text-xs text-slate-500">Komoditas segar dari petani mitra akan segera ditampilkan di sini.</p>
                     </div>
                 @endforelse
             </div>
-
-            <div class="text-center mt-12">
-                <a href="{{ route('login') }}" class="inline-flex items-center gap-2 font-bold text-brand-400 bg-white border border-brand-200 hover:bg-brand-100 px-8 py-3.5 rounded-2xl shadow-sm transition-all">
-                    <span>Masuk untuk Belanja & Pesan Langsung</span>
-                    <i class="fa-solid fa-arrow-right text-xs"></i>
-                </a>
-            </div>
         </div>
     </section>
 
-    <!-- FARMER PARTNERSHIP SECTION -->
-    <section id="kemitraan" class="py-20 bg-white">
+    <!-- FARMER PARTNERSHIP BENTO SECTION -->
+    <section id="kemitraan" class="py-20 bg-white border-t border-slate-200/70">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-                <!-- Left Story Content -->
-                <div class="lg:col-span-6 space-y-6">
-                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-amber-100 text-amber-800 text-xs font-bold uppercase tracking-wider">
-                        🌱 Program Kemitraan Petani
-                    </div>
-                    <h2 class="font-heading font-extrabold text-3xl sm:text-4xl text-slate-900 leading-tight">
-                        Bergabung Jadi Mitra Petani DariTani.co.id
-                    </h2>
-                    <p class="text-slate-600 leading-relaxed">
-                        Kami menghubungkan petani Malino langsung dengan pelaku usaha Horeka dan pedagang di Makassar melalui katalog digital. Setiap petani mitra dapat menampilkan profil kebun & komoditasnya secara gratis, serta menerima pertanyaan/inkuiri pasokan langsung melalui WhatsApp.
-                    </p>
+            <div class="max-w-2xl mb-12 space-y-3 reveal">
+                <h2 class="font-heading font-extrabold text-3xl sm:text-4xl text-slate-900 tracking-tight">
+                    Program Kemitraan Petani Malino
+                </h2>
+                <p class="text-slate-600 text-base">
+                    Tampilkan profil kebun dan hasil panen secara gratis untuk menjangkau pelaku usaha HOREKA Makassar.
+                </p>
+            </div>
 
-                    <!-- Benefit Box -->
-                    <div class="p-6 rounded-3xl bg-brand-100/60 border border-brand-200">
-                        <h4 class="font-bold text-sm text-slate-900 mb-3">Kenapa Petani Perlu Bergabung?</h4>
-                        <ul class="space-y-2 text-sm text-slate-700">
-                            <li class="flex items-start gap-2"><i class="fa-solid fa-check text-brand-400 mt-1"></i><span>Gratis — tidak ada biaya pendaftaran maupun biaya bulanan.</span></li>
-                            <li class="flex items-start gap-2"><i class="fa-solid fa-check text-brand-400 mt-1"></i><span>Petani sendiri yang menentukan harga dan berkomunikasi langsung dengan pembeli.</span></li>
-                            <li class="flex items-start gap-2"><i class="fa-solid fa-check text-brand-400 mt-1"></i><span>Jangkauan lebih luas ke pelaku usaha Horeka dan pedagang di Makassar.</span></li>
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 reveal">
+                <div class="lg:col-span-5 p-8 rounded-2xl bg-brand-500 text-white flex flex-col justify-between gap-8">
+                    <div class="space-y-4">
+                        <h3 class="font-heading font-bold text-2xl leading-snug">
+                            Petani Menentukan Harga dan Bernegosiasi Langsung
+                        </h3>
+                        <ul class="space-y-2.5 text-sm text-white/90">
+                            <li class="flex items-start gap-2.5"><i class="fa-solid fa-check text-brand-100 mt-1"></i><span>Gratis tanpa biaya pendaftaran atau potongan.</span></li>
+                            <li class="flex items-start gap-2.5"><i class="fa-solid fa-check text-brand-100 mt-1"></i><span>Inkuiri pembeli masuk langsung ke WhatsApp Anda.</span></li>
+                            <li class="flex items-start gap-2.5"><i class="fa-solid fa-check text-brand-100 mt-1"></i><span>Jangkau hotel, restoran, kafe, dan pedagang Makassar.</span></li>
                         </ul>
                     </div>
-
-                    <div class="pt-2">
-                        <a href="{{ route('register') }}" class="inline-flex items-center gap-3 font-bold text-white bg-slate-900 hover:bg-slate-800 px-7 py-3.5 rounded-2xl shadow-lg transition-all">
-                            <i class="fa-solid fa-handshake"></i>
+                    <div>
+                        <a href="{{ route('register') }}" class="inline-flex items-center gap-2.5 font-semibold text-brand-500 bg-white hover:bg-slate-100 px-6 py-3 rounded-full transition-colors text-sm">
                             <span>Daftar Jadi Mitra Petani</span>
+                            <i class="fa-solid fa-arrow-right text-xs"></i>
                         </a>
                     </div>
                 </div>
 
-                <!-- Right Visual Impact Cards -->
-                <div class="lg:col-span-6 grid grid-cols-1 sm:grid-cols-2 gap-6">
-                    <div class="p-6 rounded-3xl bg-slate-50 border border-slate-200">
-                        <div class="w-12 h-12 rounded-2xl bg-brand-100 text-brand-400 flex items-center justify-center text-xl mb-4">
-                            <i class="fa-solid fa-hand-holding-heart"></i>
-                        </div>
-                        <h3 class="font-bold text-base text-slate-900 mb-2">Gratis Tanpa Biaya</h3>
-                        <p class="text-xs text-slate-500 leading-relaxed">Tidak ada biaya pendaftaran maupun biaya bulanan untuk petani mitra.</p>
+                <div class="lg:col-span-4 flex flex-col gap-6">
+                    <div class="flex-1 p-7 rounded-2xl bg-slate-50 border border-slate-200">
+                        <p class="text-xs font-semibold uppercase tracking-wider text-slate-500 mb-2">Biaya Platform</p>
+                        <p class="font-heading font-extrabold text-3xl text-slate-900 mb-2">Rp 0</p>
+                        <p class="text-sm text-slate-600">Tidak ada biaya langganan maupun komisi per transaksi.</p>
                     </div>
-
-                    <div class="p-6 rounded-3xl bg-slate-50 border border-slate-200">
-                        <div class="w-12 h-12 rounded-2xl bg-emerald-100 text-emerald-600 flex items-center justify-center text-xl mb-4">
-                            <i class="fa-brands fa-whatsapp"></i>
-                        </div>
-                        <h3 class="font-bold text-base text-slate-900 mb-2">Kontak Direct HOREKA</h3>
-                        <p class="text-xs text-slate-500 leading-relaxed">Calon pembeli HOREKA menghubungi Anda langsung via WhatsApp tanpa perantara.</p>
+                    <div class="flex-1 p-7 rounded-2xl bg-slate-50 border border-slate-200">
+                        <p class="text-xs font-semibold uppercase tracking-wider text-slate-500 mb-2">Akses Pembeli</p>
+                        <h4 class="font-heading font-bold text-lg text-slate-900 mb-1">Kontak Direct HOREKA</h4>
+                        <p class="text-sm text-slate-600">Pembeli usaha menghubungi Anda langsung tanpa perantara.</p>
                     </div>
+                </div>
 
-                    <div class="p-6 rounded-3xl bg-slate-50 border border-slate-200">
-                        <div class="w-12 h-12 rounded-2xl bg-blue-100 text-blue-600 flex items-center justify-center text-xl mb-4">
-                            <i class="fa-solid fa-store"></i>
-                        </div>
-                        <h3 class="font-bold text-base text-slate-900 mb-2">Produk Tampil di Katalog</h3>
-                        <p class="text-xs text-slate-500 leading-relaxed">Profil dan produk Anda ditampilkan ke pelaku usaha Horeka dan pedagang di Makassar.</p>
-                    </div>
-
-                    <div class="p-6 rounded-3xl bg-slate-50 border border-slate-200">
-                        <div class="w-12 h-12 rounded-2xl bg-amber-100 text-amber-600 flex items-center justify-center text-xl mb-4">
+                <div class="lg:col-span-3 p-7 rounded-2xl bg-brand-400 text-white flex flex-col justify-between gap-6">
+                    <div>
+                        <div class="w-11 h-11 rounded-xl bg-white/15 flex items-center justify-center text-lg mb-5">
                             <i class="fa-solid fa-calendar-days"></i>
                         </div>
-                        <h3 class="font-bold text-base text-slate-900 mb-2">Info Musiman Terpublikasi</h3>
-                        <p class="text-xs text-slate-500 leading-relaxed">Bantu pelaku usaha merencanakan pasokan lewat info dan jadwal panen Anda.</p>
+                        <h4 class="font-heading font-bold text-xl mb-2">Info Musiman Terpublikasi</h4>
+                        <p class="text-sm text-white/90 leading-relaxed">
+                            Jadwal panen dan ketersediaan stok kebun tampil rapi agar mitra HOREKA dapat merencanakan pasokan rutin.
+                        </p>
                     </div>
+                    <span class="text-xs font-semibold uppercase tracking-wider text-brand-100">Malino • Kab. Gowa</span>
                 </div>
             </div>
         </div>
     </section>
 
     <!-- FAQ SECTION -->
-    <section id="faq" class="py-20 bg-slate-50">
-        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center mb-12 space-y-3">
-                <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-brand-100 text-brand-500 text-xs font-bold uppercase tracking-wider">
-                    FAQ
-                </div>
-                <h2 class="font-heading font-extrabold text-3xl sm:text-4xl text-slate-900">
-                    Pertanyaan Yang Sering Diajukan
+    <section id="faq" class="py-20 bg-slate-50 border-t border-slate-200/70">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 reveal">
+            <div class="text-center mb-12 space-y-2">
+                <h2 class="font-heading font-extrabold text-3xl sm:text-4xl text-slate-900 tracking-tight">
+                    Pertanyaan yang Sering Diajukan
                 </h2>
-                <p class="text-slate-600 text-sm">Temukan jawaban atas pertanyaan populer seputar penggunaan katalog dan kemitraan di DariTani.co.id.</p>
+                <p class="text-slate-600 text-sm">Jawaban seputar penggunaan e-catalog dan kemitraan petani DariTani.co.id.</p>
             </div>
 
-            <div class="space-y-4" id="faq-accordion">
-                <!-- FAQ Item 1 -->
-                <div class="bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-sm">
+            <div class="space-y-3" id="faq-accordion">
+                <div class="bg-white border border-slate-200 rounded-2xl overflow-hidden">
                     <button onclick="toggleFaq(this)" class="w-full p-5 text-left font-bold text-slate-900 flex justify-between items-center gap-4 hover:text-brand-400 transition-colors">
                         <span>Bagaimana cara menghubungi petani di DariTani.co.id?</span>
                         <i class="fa-solid fa-chevron-down text-sm text-slate-400 transition-transform duration-300"></i>
                     </button>
-                    <div class="faq-content hidden px-5 pb-5 text-xs sm:text-sm text-slate-600 leading-relaxed border-t border-slate-100 pt-3">
-                        Pilih produk atau profil komoditas yang Anda butuhkan di halaman Katalog, lalu klik tombol "Hubungi Petani". Anda akan langsung terhubung ke nomor WhatsApp petani mitra untuk menanyakan ketersediaan stok, kesepakatan harga, dan sampel produk.
+                    <div class="faq-content hidden px-5 pb-5 text-sm text-slate-600 leading-relaxed border-t border-slate-100 pt-3">
+                        Pilih komoditas yang Anda butuhkan di Katalog, lalu klik Hubungi Petani. Anda akan langsung terhubung ke WhatsApp petani mitra untuk menanyakan stok, harga, dan sampel produk.
                     </div>
                 </div>
 
-                <!-- FAQ Item 2 -->
-                <div class="bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-sm">
+                <div class="bg-white border border-slate-200 rounded-2xl overflow-hidden">
                     <button onclick="toggleFaq(this)" class="w-full p-5 text-left font-bold text-slate-900 flex justify-between items-center gap-4 hover:text-brand-400 transition-colors">
                         <span>Apakah DariTani.co.id memfasilitasi transaksi pembayaran atau pengiriman?</span>
                         <i class="fa-solid fa-chevron-down text-sm text-slate-400 transition-transform duration-300"></i>
                     </button>
-                    <div class="faq-content hidden px-5 pb-5 text-xs sm:text-sm text-slate-600 leading-relaxed border-t border-slate-100 pt-3">
-                        Tidak. DariTani.co.id murni berfungsi sebagai katalog digital dan direktori penghubung kontak. Kami tidak memiliki fitur keranjang belanja, checkout, atau sistem pembayaran di dalam website. Seluruh kesepakatan harga, pembayaran, dan pengiriman terjadi secara langsung antara pembeli HOREKA dan petani.
+                    <div class="faq-content hidden px-5 pb-5 text-sm text-slate-600 leading-relaxed border-t border-slate-100 pt-3">
+                        Tidak pada landing e-catalog ini. Katalog ini berfungsi sebagai direktori penghubung kontak; seluruh kesepakatan harga, pembayaran, dan pengiriman dilakukan langsung antara pembeli HOREKA dan petani.
                     </div>
                 </div>
 
-                <!-- FAQ Item 3 -->
-                <div class="bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-sm">
+                <div class="bg-white border border-slate-200 rounded-2xl overflow-hidden">
                     <button onclick="toggleFaq(this)" class="w-full p-5 text-left font-bold text-slate-900 flex justify-between items-center gap-4 hover:text-brand-400 transition-colors">
                         <span>Apakah ada biaya untuk petani yang mendaftar?</span>
                         <i class="fa-solid fa-chevron-down text-sm text-slate-400 transition-transform duration-300"></i>
                     </button>
-                    <div class="faq-content hidden px-5 pb-5 text-xs sm:text-sm text-slate-600 leading-relaxed border-t border-slate-100 pt-3">
-                        Sama sekali tidak ada. Petani Malino dapat menampilkan profil kebun dan komoditas hasil panennya di katalog secara gratis tanpa biaya pendaftaran maupun potongan transaksi.
+                    <div class="faq-content hidden px-5 pb-5 text-sm text-slate-600 leading-relaxed border-t border-slate-100 pt-3">
+                        Tidak ada. Petani Malino dapat menampilkan profil kebun dan komoditasnya secara gratis tanpa biaya pendaftaran maupun potongan.
                     </div>
                 </div>
 
-                <!-- FAQ Item 4 -->
-                <div class="bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-sm">
+                <div class="bg-white border border-slate-200 rounded-2xl overflow-hidden">
                     <button onclick="toggleFaq(this)" class="w-full p-5 text-left font-bold text-slate-900 flex justify-between items-center gap-4 hover:text-brand-400 transition-colors">
                         <span>Apakah pelaku HOREKA bisa bernegosiasi pasokan rutin?</span>
                         <i class="fa-solid fa-chevron-down text-sm text-slate-400 transition-transform duration-300"></i>
                     </button>
-                    <div class="faq-content hidden px-5 pb-5 text-xs sm:text-sm text-slate-600 leading-relaxed border-t border-slate-100 pt-3">
-                        Sangat bisa. Pelaku usaha Hotel, Restoran, dan Cafe di Makassar dapat berdiskusi secara langsung dengan petani mitra melalui WhatsApp/telepon untuk menyepakati kontrak pasokan rutin, standar kualitas, dan jadwal pengiriman.
+                    <div class="faq-content hidden px-5 pb-5 text-sm text-slate-600 leading-relaxed border-t border-slate-100 pt-3">
+                        Bisa. Pelaku usaha Hotel, Restoran, dan Cafe di Makassar dapat berdiskusi langsung dengan petani mitra via WhatsApp untuk menyepakati jadwal pasokan rutin.
                     </div>
                 </div>
             </div>
@@ -770,97 +616,79 @@
 
     <!-- CALL TO ACTION BANNER -->
     <section class="py-16 bg-white">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="rounded-3xl bg-gradient-to-r from-brand-500 via-brand-500 to-emerald-900 p-8 sm:p-14 text-white relative overflow-hidden shadow-2xl">
-                <div class="absolute -right-20 -bottom-20 w-80 h-80 bg-brand-300/20 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 reveal">
+            <div class="rounded-2xl bg-brand-500 p-8 sm:p-12 text-white flex flex-col lg:flex-row items-center justify-between gap-8">
+                <div class="space-y-3 text-center lg:text-left">
+                    <h2 class="font-heading font-extrabold text-3xl sm:text-4xl text-white leading-tight">
+                        Siap Terhubung Langsung dengan Petani Malino?
+                    </h2>
+                    <p class="text-white/80 text-sm sm:text-base max-w-xl">
+                        Jelajahi katalog hasil panen segar untuk usaha Anda, atau daftarkan kebun Anda sebagai mitra petani DariTani.
+                    </p>
+                </div>
 
-                <div class="relative z-10 flex flex-col lg:flex-row items-center justify-between gap-8">
-                    <div class="space-y-4 text-center lg:text-left">
-                        <span class="bg-amber-400 text-slate-900 text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider">Mulai Sekarang</span>
-                        <h2 class="font-heading font-extrabold text-3xl sm:text-4xl text-white leading-tight">
-                            Siap Terhubung Langsung dengan Petani Malino?
-                        </h2>
-                        <p class="text-brand-100 text-sm sm:text-base max-w-xl">
-                            Baik Anda pelaku usaha Horeka yang mencari pasokan segar, maupun petani yang ingin bergabung — DariTani.co.id menghubungkan Anda langsung, tanpa perantara.
-                        </p>
-                    </div>
-
-                    <div class="flex flex-col sm:flex-row gap-3 shrink-0">
-                        <a href="#katalog" class="text-center font-bold text-brand-500 bg-white hover:bg-brand-100 px-7 py-3.5 rounded-2xl shadow-lg transition-all">
-                            Lihat Katalog Petani
-                        </a>
-                        <a href="{{ route('register') }}" class="text-center font-bold text-white bg-brand-400 hover:bg-brand-300 px-7 py-3.5 rounded-2xl shadow-lg transition-all">
-                            Daftar Jadi Mitra Petani
-                        </a>
-                    </div>
+                <div class="flex flex-col sm:flex-row gap-3 shrink-0">
+                    <a href="#katalog" class="text-center font-semibold text-brand-500 bg-white hover:bg-slate-100 px-7 py-3.5 rounded-full transition-colors text-sm">
+                        Lihat Katalog Petani
+                    </a>
+                    <a href="{{ route('register') }}" class="text-center font-semibold text-white bg-brand-400 hover:bg-brand-300 px-7 py-3.5 rounded-full transition-colors text-sm">
+                        Daftar Jadi Mitra Petani
+                    </a>
                 </div>
             </div>
         </div>
     </section>
 
     <!-- FOOTER -->
-    <footer class="bg-slate-950 text-slate-400 pt-16 pb-12 border-t border-slate-800">
+    <footer class="bg-slate-950 text-slate-400 pt-14 pb-10 border-t border-slate-800">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-10 pb-12 border-b border-slate-800">
-                <!-- Col 1: Brand Info -->
-                <div class="lg:col-span-2 space-y-4">
-                    <a href="#" class="flex items-center gap-3 group">
-                        <x-logo variant="full" class="h-9 w-auto text-brand-100 group-hover:scale-105 transition-transform" />
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 pb-10 border-b border-slate-800">
+                <div class="space-y-3">
+                    <a href="#beranda" class="inline-flex items-center">
+                        <x-logo variant="full" class="h-8 w-auto text-brand-100" />
                     </a>
-                    <p class="text-xs text-slate-400 leading-relaxed max-w-sm">
-                        DariTani.co.id menghubungkan petani hortikultura Malino, Kabupaten Gowa langsung dengan pelaku usaha Horeka dan pedagang di Makassar — tanpa perantara, gratis untuk petani.
+                    <p class="text-xs text-slate-400 leading-relaxed max-w-xs">
+                        Katalog digital penghubung petani hortikultura Malino, Kabupaten Gowa dengan pelaku usaha HOREKA dan pedagang Makassar.
                     </p>
-                    <div class="flex items-center gap-3 pt-2">
-                        <a href="#" class="w-9 h-9 rounded-full bg-slate-900 hover:bg-brand-400 text-slate-300 hover:text-white flex items-center justify-center transition-colors"><i class="fa-brands fa-instagram"></i></a>
-                        <a href="#" class="w-9 h-9 rounded-full bg-slate-900 hover:bg-brand-400 text-slate-300 hover:text-white flex items-center justify-center transition-colors"><i class="fa-brands fa-tiktok"></i></a>
-                        <a href="#" class="w-9 h-9 rounded-full bg-slate-900 hover:bg-brand-400 text-slate-300 hover:text-white flex items-center justify-center transition-colors"><i class="fa-brands fa-whatsapp"></i></a>
-                    </div>
                 </div>
 
-                <!-- Col 2: Navigation Links -->
                 <div class="space-y-3">
-                    <h4 class="font-heading font-bold text-sm text-white uppercase tracking-wider">Navigasi</h4>
+                    <h4 class="font-heading font-bold text-xs text-white uppercase tracking-wider">Navigasi</h4>
                     <ul class="space-y-2 text-xs">
-                        <li><a href="#beranda" class="hover:text-brand-300 transition-colors">Beranda Utama</a></li>
-                        <li><a href="#tentang" class="hover:text-brand-300 transition-colors">Tentang DariTani</a></li>
-                        <li><a href="#fitur" class="hover:text-brand-300 transition-colors">Fitur Utama</a></li>
-                        <li><a href="#katalog" class="hover:text-brand-300 transition-colors">Katalog Produk</a></li>
-                        <li><a href="#cara-kerja" class="hover:text-brand-300 transition-colors">Cara Kerja</a></li>
+                        <li><a href="#beranda" class="hover:text-brand-200 transition-colors">Beranda</a></li>
+                        <li><a href="#fitur" class="hover:text-brand-200 transition-colors">Keunggulan</a></li>
+                        <li><a href="#tentang" class="hover:text-brand-200 transition-colors">Tentang Kami</a></li>
+                        <li><a href="#katalog" class="hover:text-brand-200 transition-colors">Katalog Produk</a></li>
+                        <li><a href="#cara-kerja" class="hover:text-brand-200 transition-colors">Cara Kerja</a></li>
                     </ul>
                 </div>
 
-                <!-- Col 3: For Farmers & Partners -->
                 <div class="space-y-3">
-                    <h4 class="font-heading font-bold text-sm text-white uppercase tracking-wider">Layanan Kemitraan</h4>
+                    <h4 class="font-heading font-bold text-xs text-white uppercase tracking-wider">Kemitraan</h4>
                     <ul class="space-y-2 text-xs">
-                        <li><a href="{{ route('register') }}" class="hover:text-brand-300 transition-colors">Pendaftaran Mitra Petani</a></li>
-                        <li><a href="#kemitraan" class="hover:text-brand-300 transition-colors">Pasokan Rutin Horeka</a></li>
-                        <li><a href="{{ route('login') }}" class="hover:text-brand-300 transition-colors">Portal Login Petani</a></li>
+                        <li><a href="{{ route('register') }}" class="hover:text-brand-200 transition-colors">Pendaftaran Mitra Petani</a></li>
+                        <li><a href="#kemitraan" class="hover:text-brand-200 transition-colors">Program Kemitraan</a></li>
+                        <li><a href="{{ route('login') }}" class="hover:text-brand-200 transition-colors">Masuk Portal</a></li>
                     </ul>
                 </div>
 
-                <!-- Col 4: Contact & Office -->
                 <div class="space-y-3">
-                    <h4 class="font-heading font-bold text-sm text-white uppercase tracking-wider">Kontak & Wilayah</h4>
-                    <ul class="space-y-2.5 text-xs">
+                    <h4 class="font-heading font-bold text-xs text-white uppercase tracking-wider">Wilayah & Kontak</h4>
+                    <ul class="space-y-2 text-xs">
                         <li class="flex items-start gap-2">
-                            <i class="fa-solid fa-location-dot text-brand-300 mt-0.5"></i>
+                            <i class="fa-solid fa-location-dot text-brand-200 mt-0.5"></i>
                             <span>Malino, Kabupaten Gowa – Sulawesi Selatan</span>
                         </li>
                         <li class="flex items-center gap-2">
-                            <i class="fa-solid fa-envelope text-brand-300"></i>
+                            <i class="fa-solid fa-envelope text-brand-200"></i>
                             <span>support@daritani.co.id</span>
                         </li>
                     </ul>
                 </div>
             </div>
 
-            <div class="pt-8 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-500 gap-4">
+            <div class="pt-6 text-xs text-slate-500 text-center sm:text-left">
                 <p>&copy; 2026 DariTani.co.id. Program Produk Kreatif dan Kewirausahaan — SMKIT Ibnul Qayyim Makassar.</p>
-                <div class="flex items-center gap-6">
-                    <a href="#" class="hover:text-slate-400">Kebijakan Privasi</a>
-                    <a href="#" class="hover:text-slate-400">Syarat & Ketentuan</a>
-                </div>
             </div>
         </div>
     </footer>
@@ -910,22 +738,6 @@
         </div>
     </div>
 
-    <!-- VIDEO TRAILER MODAL -->
-    <div id="video-modal" class="fixed inset-0 z-50 hidden bg-slate-900/80 backdrop-blur-md flex items-center justify-center p-4">
-        <div class="bg-black rounded-3xl max-w-3xl w-full p-4 relative shadow-2xl">
-            <button onclick="closeVideoModal()" class="absolute -top-4 -right-4 text-white bg-slate-800 hover:bg-slate-700 w-10 h-10 rounded-full flex items-center justify-center shadow-lg">
-                <i class="fa-solid fa-xmark"></i>
-            </button>
-            <div class="aspect-video w-full rounded-2xl overflow-hidden bg-slate-900 flex items-center justify-center text-white">
-                <div class="text-center p-6 space-y-3">
-                    <i class="fa-solid fa-circle-play text-5xl text-brand-300 animate-pulse"></i>
-                    <h3 class="font-heading font-bold text-xl text-white">Video Perkenalan DariTani.co.id</h3>
-                    <p class="text-xs text-slate-400 max-w-md mx-auto">Kenalan dengan DariTani.co.id — katalog digital yang menghubungkan petani Malino langsung dengan pelaku usaha Horeka di Makassar.</p>
-                </div>
-            </div>
-        </div>
-    </div>
-
     <!-- TOAST NOTIFICATION CONTAINER -->
     <div id="toast" class="fixed bottom-6 right-6 z-50 hidden glass-card p-4 rounded-2xl shadow-2xl border-l-4 border-brand-300 max-w-sm items-center gap-3">
         <div class="w-10 h-10 rounded-xl bg-brand-100 text-brand-400 flex items-center justify-center text-lg shrink-0">
@@ -945,22 +757,31 @@
         let currentFarmerName = '';
         let currentFarmerPhone = '';
 
-        // Mobile drawer navigation toggle
-        function toggleMobileMenu() {
-            const drawer = document.getElementById('mobile-drawer');
-            drawer.classList.toggle('hidden');
-        }
-        document.getElementById('mobile-menu-btn').addEventListener('click', toggleMobileMenu);
+        // First-load hero + scroll reveal animations
+        setTimeout(() => {
+            document.querySelectorAll('[data-reveal-hero]').forEach((el) => el.classList.add('is-visible'));
+        }, 60);
+
+        const revealObserver = new IntersectionObserver((entries, obs) => {
+            entries.forEach((e) => {
+                if (e.isIntersecting) {
+                    e.target.classList.add('is-visible');
+                    obs.unobserve(e.target);
+                }
+            });
+        }, { threshold: 0, rootMargin: '0px 0px -60px 0px' });
+
+        document.querySelectorAll('.reveal:not([data-reveal-hero])').forEach((el) => revealObserver.observe(el));
 
         // Category catalog filter
         function filterCatalog(category, btnElement) {
             const buttons = document.querySelectorAll('.category-btn');
             buttons.forEach(b => {
-                b.classList.remove('bg-brand-400', 'text-white', 'shadow-md');
-                b.classList.add('bg-white', 'text-slate-700', 'border');
+                b.classList.remove('bg-brand-400', 'text-white', 'shadow-sm');
+                b.classList.add('bg-white', 'text-slate-700', 'border', 'border-slate-200', 'hover:border-brand-300');
             });
-            btnElement.classList.remove('bg-white', 'text-slate-700', 'border');
-            btnElement.classList.add('bg-brand-400', 'text-white', 'shadow-md');
+            btnElement.classList.remove('bg-white', 'text-slate-700', 'border', 'border-slate-200', 'hover:border-brand-300');
+            btnElement.classList.add('bg-brand-400', 'text-white', 'shadow-sm');
 
             const items = document.querySelectorAll('.product-item');
             items.forEach(item => {
@@ -1023,14 +844,6 @@
             closeContactModal();
             showToast('Mengarahkan ke WhatsApp...', 'Anda akan terhubung langsung dengan petani mitra.');
             window.open(waUrl, '_blank');
-        }
-
-        // Video Modal
-        function openVideoModal() {
-            document.getElementById('video-modal').classList.remove('hidden');
-        }
-        function closeVideoModal() {
-            document.getElementById('video-modal').classList.add('hidden');
         }
 
         // Toast Popup Helper
