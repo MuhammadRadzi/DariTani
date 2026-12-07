@@ -314,11 +314,13 @@
                     <div class="rounded-2xl overflow-hidden shadow-lg border border-slate-200 bg-white">
                         <img src="{{ asset('images/fresh_produce_basket.png') }}"
                              alt="Keranjang hasil panen sayuran segar petani Malino"
+                             loading="lazy" decoding="async"
                              class="w-full h-[360px] object-cover">
                     </div>
                     <div class="hidden sm:block absolute -bottom-6 -right-4 w-56 rounded-2xl overflow-hidden shadow-xl border-4 border-white bg-white">
                         <img src="{{ asset('images/happy_indonesian_farmer.png') }}"
                              alt="Petani mitra DariTani di Malino"
+                             loading="lazy" decoding="async"
                              class="w-full h-36 object-cover">
                     </div>
                 </div>
@@ -767,7 +769,7 @@
                     obs.unobserve(e.target);
                 }
             });
-        }, { threshold: 0.08, rootMargin: '0px 0px -60px 0px' });
+        }, { threshold: 0, rootMargin: '0px 0px -60px 0px' });
 
         document.querySelectorAll('.reveal:not([data-reveal-hero])').forEach((el) => revealObserver.observe(el));
 
@@ -775,11 +777,11 @@
         function filterCatalog(category, btnElement) {
             const buttons = document.querySelectorAll('.category-btn');
             buttons.forEach(b => {
-                b.classList.remove('bg-brand-400', 'text-white', 'shadow-md');
-                b.classList.add('bg-white', 'text-slate-700', 'border');
+                b.classList.remove('bg-brand-400', 'text-white', 'shadow-sm');
+                b.classList.add('bg-white', 'text-slate-700', 'border', 'border-slate-200', 'hover:border-brand-300');
             });
-            btnElement.classList.remove('bg-white', 'text-slate-700', 'border');
-            btnElement.classList.add('bg-brand-400', 'text-white', 'shadow-md');
+            btnElement.classList.remove('bg-white', 'text-slate-700', 'border', 'border-slate-200', 'hover:border-brand-300');
+            btnElement.classList.add('bg-brand-400', 'text-white', 'shadow-sm');
 
             const items = document.querySelectorAll('.product-item');
             items.forEach(item => {
