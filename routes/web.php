@@ -2,7 +2,9 @@
 
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\AdminCategoryController;
+use App\Http\Controllers\AdminFarmerApplicationController;
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\FarmerApplicationController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\UserController;
 use App\Http\Controllers\ProductController;
@@ -46,6 +48,7 @@ Route::middleware(['auth', 'role:customer'])->group(function () {
     Route::get('/user', [UserController::class, 'index'])->name('user.index');
     Route::get('/user/edit', [UserController::class, 'edit'])->name('user.edit');
     Route::put('/user', [UserController::class, 'update'])->name('user.update');
+    Route::post('/user/ajukan-petani', [FarmerApplicationController::class, 'store'])->name('user.ajukan-petani');
 
     // Halaman Produk -- sebenarnya halaman detail 1 kebun beserta produknya
     Route::get('/kebun/{farm}', [ProductController::class, 'show'])->name('kebun.show');
@@ -103,4 +106,9 @@ Route::middleware(['auth', 'role:admin'])->prefix('admin')->name('admin.')->grou
     Route::post('/kategori', [AdminCategoryController::class, 'store'])->name('categories.store');
     Route::put('/kategori/{category}', [AdminCategoryController::class, 'update'])->name('categories.update');
     Route::delete('/kategori/{category}', [AdminCategoryController::class, 'destroy'])->name('categories.destroy');
+
+    Route::prefix('pengajuan-petani')->name('pengajuan-petani.')->group(function () {
+        Route::get('/', [AdminFarmerApplicationController::class, 'index'])->name('index');
+        Route::patch('/{farmerApplication}/reject', [AdminFarmerApplicationController::class, 'reject'])->name('reject');
+    });
 });
