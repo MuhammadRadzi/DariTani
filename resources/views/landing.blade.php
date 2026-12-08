@@ -211,7 +211,7 @@
                 <!-- Right Hero Photography -->
                 <div class="lg:col-span-6 reveal reveal-delay-1" data-reveal-hero>
                     <div class="rounded-2xl overflow-hidden shadow-lg border border-slate-200/80 bg-slate-100">
-                        <img src="{{ asset('images/hero_farmer_field.png') }}"
+                        <img src="{{ asset('images/Petani1.jpg') }}"
                              alt="Lahan pertanian dataran tinggi Malino dengan petani memanen sayuran segar"
                              class="w-full h-[160px] sm:h-[240px] lg:h-[360px] object-cover">
                     </div>
@@ -227,16 +227,16 @@
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 reveal">
             <div class="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
                 <div class="px-4 md:border-r md:border-slate-200">
-                    <div class="text-brand-400 text-3xl sm:text-4xl font-extrabold font-heading mb-1">70%+</div>
-                    <div class="text-xs font-medium uppercase tracking-wider text-slate-500">Produksi Kentang Gowa</div>
+                    <div class="text-brand-400 text-3xl sm:text-4xl font-extrabold font-heading mb-1">{{ $stats['products'] }}</div>
+                    <div class="text-xs font-medium uppercase tracking-wider text-slate-500">Produk Tersedia</div>
                 </div>
                 <div class="px-4 md:border-r md:border-slate-200">
-                    <div class="text-slate-900 text-3xl sm:text-4xl font-extrabold font-heading mb-1">5+</div>
-                    <div class="text-xs font-medium uppercase tracking-wider text-slate-500">Komoditas Unggulan</div>
+                    <div class="text-slate-900 text-3xl sm:text-4xl font-extrabold font-heading mb-1">{{ $stats['farms'] }}</div>
+                    <div class="text-xs font-medium uppercase tracking-wider text-slate-500">Kebun Mitra Aktif</div>
                 </div>
                 <div class="px-4 md:border-r md:border-slate-200">
-                    <div class="text-brand-400 text-3xl sm:text-4xl font-extrabold font-heading mb-1">Gratis</div>
-                    <div class="text-xs font-medium uppercase tracking-wider text-slate-500">Untuk Petani Mitra</div>
+                    <div class="text-brand-400 text-3xl sm:text-4xl font-extrabold font-heading mb-1">{{ $stats['categories'] }}</div>
+                    <div class="text-xs font-medium uppercase tracking-wider text-slate-500">Kategori Komoditas</div>
                 </div>
                 <div class="px-4">
                     <div class="text-slate-900 text-3xl sm:text-4xl font-extrabold font-heading mb-1">Direct WA</div>
@@ -312,13 +312,13 @@
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
                 <div class="lg:col-span-6 relative reveal">
                     <div class="rounded-2xl overflow-hidden shadow-lg border border-slate-200 bg-white">
-                        <img src="{{ asset('images/fresh_produce_basket.png') }}"
+                        <img src="{{ asset('images/petani2.jpg') }}"
                              alt="Keranjang hasil panen sayuran segar petani Malino"
                              loading="lazy" decoding="async"
                              class="w-full h-[360px] object-cover">
                     </div>
                     <div class="hidden sm:block absolute -bottom-6 -right-4 w-56 rounded-2xl overflow-hidden shadow-xl border-4 border-white bg-white">
-                        <img src="{{ asset('images/happy_indonesian_farmer.png') }}"
+                        <img src="{{ asset('images/suasana_malino.jpg') }}"
                              alt="Petani mitra DariTani di Malino"
                              loading="lazy" decoding="async"
                              class="w-full h-36 object-cover">
@@ -333,7 +333,7 @@
                         Petani di Malino, Kabupaten Gowa kerap menghadapi rantai distribusi panjang yang menekan harga jual di tingkat kebun, sementara pembeli HOREKA di Makassar kesulitan mendapat pasokan segar yang konsisten.
                     </p>
                     <p class="text-slate-600 leading-relaxed">
-                        <strong>DariTani.co.id</strong> hadir sebagai e-catalog digital: pelaku usaha melihat komoditas, estimasi harga, dan jadwal panen, lalu menghubungi petani langsung via WhatsApp untuk negosiasi pasokan.
+                        <strong>DariTani.co.id</strong> hadir sebagai e-catalog digital: pelaku usaha dapat melihat komoditas, estimasi harga per kg, dan ketersediaan stok, lalu menghubungi petani langsung via WhatsApp untuk negosiasi pasokan.
                     </p>
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
                         <div class="flex items-start gap-3 p-4 rounded-2xl bg-white border border-slate-200">
@@ -344,10 +344,10 @@
                             </div>
                         </div>
                         <div class="flex items-start gap-3 p-4 rounded-2xl bg-white border border-slate-200">
-                            <i class="fa-solid fa-calendar-days text-brand-400 text-lg mt-0.5"></i>
+                            <i class="fa-solid fa-boxes-stacked text-brand-400 text-lg mt-0.5"></i>
                             <div>
-                                <h4 class="font-bold text-sm text-slate-900">Info Musim Panen</h4>
-                                <p class="text-xs text-slate-500 mt-0.5">Rencanakan pasokan rutin restoran dan pasar.</p>
+                                <h4 class="font-bold text-sm text-slate-900">Stok &amp; Harga Kebun</h4>
+                                <p class="text-xs text-slate-500 mt-0.5">Pantau estimasi harga per kg dan sisa stok langsung dari petani.</p>
                             </div>
                         </div>
                     </div>
@@ -432,12 +432,14 @@
                     @php
                         $farm = $product->farm;
                         $farmer = $farm?->farmer;
-                        $farmerName = $farmer?->farm_name ?? $farmer?->user?->name_user ?? 'Petani Mitra';
+                        $farmerName = $farmer?->user?->name_user ?? $farmer?->farm_name ?? 'Petani Mitra';
                         $farmLocation = $farm?->location ?? 'Malino, Kab. Gowa';
                         $farmDisplayName = $farm?->name_farm ? $farm->name_farm . ' (' . $farmLocation . ')' : $farmLocation;
                         $waDigits = preg_replace('/\D+/', '', $farmer?->whatsapp_number ?? '');
                         if (str_starts_with($waDigits, '0')) {
                             $waDigits = '62' . substr($waDigits, 1);
+                        } elseif (str_starts_with($waDigits, '8')) {
+                            $waDigits = '62' . $waDigits;
                         }
                     @endphp
                     <div class="product-item cat-{{ $product->id_category }} bg-white rounded-2xl overflow-hidden border border-slate-200 hover:border-brand-300 hover:shadow-lg transition-all flex flex-col justify-between">
@@ -524,8 +526,8 @@
                         </ul>
                     </div>
                     <div>
-                        <a href="{{ route('register') }}" class="inline-flex items-center gap-2.5 font-semibold text-brand-500 bg-white hover:bg-slate-100 px-6 py-3 rounded-full transition-colors text-sm">
-                            <span>Daftar Jadi Mitra Petani</span>
+                        <a href="{{ route('login') }}" class="inline-flex items-center gap-2.5 font-semibold text-brand-500 bg-white hover:bg-slate-100 px-6 py-3 rounded-full transition-colors text-sm">
+                            <span>Masuk Portal Petani</span>
                             <i class="fa-solid fa-arrow-right text-xs"></i>
                         </a>
                     </div>
@@ -547,11 +549,11 @@
                 <div class="lg:col-span-3 p-7 rounded-2xl bg-brand-400 text-white flex flex-col justify-between gap-6">
                     <div>
                         <div class="w-11 h-11 rounded-xl bg-white/15 flex items-center justify-center text-lg mb-5">
-                            <i class="fa-solid fa-calendar-days"></i>
+                            <i class="fa-solid fa-store"></i>
                         </div>
-                        <h4 class="font-heading font-bold text-xl mb-2">Info Musiman Terpublikasi</h4>
+                        <h4 class="font-heading font-bold text-xl mb-2">Kelola Kebun Mandiri</h4>
                         <p class="text-sm text-white/90 leading-relaxed">
-                            Jadwal panen dan ketersediaan stok kebun tampil rapi agar mitra HOREKA dapat merencanakan pasokan rutin.
+                            Petani memperbarui profil kebun, daftar komoditas, estimasi harga per kg, dan stok kapan saja lewat dashboard kebun.
                         </p>
                     </div>
                     <span class="text-xs font-semibold uppercase tracking-wider text-brand-100">Malino • Kab. Gowa</span>
@@ -587,7 +589,7 @@
                         <i class="fa-solid fa-chevron-down text-sm text-slate-400 transition-transform duration-300"></i>
                     </button>
                     <div class="faq-content hidden px-5 pb-5 text-sm text-slate-600 leading-relaxed border-t border-slate-100 pt-3">
-                        Tidak pada landing e-catalog ini. Katalog ini berfungsi sebagai direktori penghubung kontak; seluruh kesepakatan harga, pembayaran, dan pengiriman dilakukan langsung antara pembeli HOREKA dan petani.
+                        Tidak. DariTani.co.id berperan sebagai e-catalog penghubung kontak; seluruh kesepakatan harga, pembayaran, dan pengiriman dilakukan langsung antara pembeli HOREKA dan petani via WhatsApp.
                     </div>
                 </div>
 
@@ -623,7 +625,7 @@
                         Siap Terhubung Langsung dengan Petani Malino?
                     </h2>
                     <p class="text-white/80 text-sm sm:text-base max-w-xl">
-                        Jelajahi katalog hasil panen segar untuk usaha Anda, atau daftarkan kebun Anda sebagai mitra petani DariTani.
+                        Jelajahi katalog hasil panen segar untuk usaha Anda, atau masuk ke portal untuk mengelola kebun mitra Anda.
                     </p>
                 </div>
 
@@ -631,8 +633,8 @@
                     <a href="#katalog" class="text-center font-semibold text-brand-500 bg-white hover:bg-slate-100 px-7 py-3.5 rounded-full transition-colors text-sm">
                         Lihat Katalog Petani
                     </a>
-                    <a href="{{ route('register') }}" class="text-center font-semibold text-white bg-brand-400 hover:bg-brand-300 px-7 py-3.5 rounded-full transition-colors text-sm">
-                        Daftar Jadi Mitra Petani
+                    <a href="{{ route('login') }}" class="text-center font-semibold text-white bg-brand-400 hover:bg-brand-300 px-7 py-3.5 rounded-full transition-colors text-sm">
+                        Masuk Portal Petani
                     </a>
                 </div>
             </div>
@@ -666,7 +668,6 @@
                 <div class="space-y-3">
                     <h4 class="font-heading font-bold text-xs text-white uppercase tracking-wider">Kemitraan</h4>
                     <ul class="space-y-2 text-xs">
-                        <li><a href="{{ route('register') }}" class="hover:text-brand-200 transition-colors">Pendaftaran Mitra Petani</a></li>
                         <li><a href="#kemitraan" class="hover:text-brand-200 transition-colors">Program Kemitraan</a></li>
                         <li><a href="{{ route('login') }}" class="hover:text-brand-200 transition-colors">Masuk Portal</a></li>
                     </ul>
@@ -694,7 +695,7 @@
     </footer>
 
     <!-- CONTACT PETANI MODAL POPUP -->
-    <div id="contact-modal" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div id="contact-modal" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-sm items-center justify-center p-4">
         <div class="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-2xl relative animate-in fade-in zoom-in duration-200">
             <button onclick="closeContactModal()" class="absolute top-5 right-5 text-slate-400 hover:text-slate-700 w-8 h-8 rounded-full bg-slate-100 flex items-center justify-center">
                 <i class="fa-solid fa-xmark"></i>
@@ -712,10 +713,10 @@
 
             <form onsubmit="submitContact(event)" class="space-y-4">
                 <div class="p-4 rounded-2xl bg-brand-100 border border-brand-200">
-                    <p class="text-xs text-brand-500 font-semibold" id="modal-product-name">Komoditas: Kentang Malino</p>
-                    <p class="text-xs text-slate-600 font-medium mt-0.5" id="modal-farmer-name">Petani: Pak Dengu (Kelompok Tani Malino)</p>
-                    <p class="text-xs text-slate-500" id="modal-product-farm">Lokasi Kebun: Malino, Kab. Gowa</p>
-                    <p class="text-sm font-extrabold text-brand-500 mt-1" id="modal-product-price">Rp 12.000 / kg (Estimasi)</p>
+                    <p class="text-xs text-brand-500 font-semibold" id="modal-product-name">Komoditas: -</p>
+                    <p class="text-xs text-slate-600 font-medium mt-0.5" id="modal-farmer-name">Petani: -</p>
+                    <p class="text-xs text-slate-500" id="modal-product-farm">Lokasi Kebun: -</p>
+                    <p class="text-sm font-extrabold text-brand-500 mt-1" id="modal-product-price">-</p>
                 </div>
 
                 <div>
@@ -821,17 +822,27 @@
             document.getElementById('modal-product-price').innerText = 'Rp ' + currentProductPrice.toLocaleString('id-ID') + ' / kg (Estimasi)';
             document.getElementById('contact-name').value = '';
             document.getElementById('contact-note').value = '';
-            document.getElementById('contact-modal').classList.remove('hidden');
+            const modal = document.getElementById('contact-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
         }
 
         function closeContactModal() {
-            document.getElementById('contact-modal').classList.add('hidden');
+            const modal = document.getElementById('contact-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
         }
 
         // Builds a WhatsApp deep link pre-filled with inquiry note and
         // connects the buyer straight to the farmer's WhatsApp number.
         function submitContact(e) {
             e.preventDefault();
+            if (!currentFarmerPhone) {
+                closeContactModal();
+                showToast('Nomor WhatsApp belum tersedia', 'Petani mitra belum mencantumkan nomor WhatsApp aktif.');
+                return;
+            }
+
             const name = document.getElementById('contact-name').value;
             const note = document.getElementById('contact-note').value;
 
@@ -843,10 +854,11 @@
 
             closeContactModal();
             showToast('Mengarahkan ke WhatsApp...', 'Anda akan terhubung langsung dengan petani mitra.');
-            window.open(waUrl, '_blank');
+            window.open(waUrl, '_blank', 'noopener,noreferrer');
         }
 
         // Toast Popup Helper
+        let toastTimer = null;
         function showToast(title, msg) {
             const toast = document.getElementById('toast');
             document.getElementById('toast-title').innerText = title;
@@ -855,7 +867,8 @@
             toast.classList.remove('hidden');
             toast.classList.add('flex');
 
-            setTimeout(() => {
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
                 toast.classList.add('hidden');
                 toast.classList.remove('flex');
             }, 4000);

@@ -30,7 +30,13 @@ class HomeController extends Controller
             $query->where('is_available', true)->where('stock_qty', '>', 0);
         })->get();
 
-        return view('landing', compact('products', 'categories'));
+        $stats = [
+            'products'   => $products->count(),
+            'farms'      => $products->pluck('id_farm')->unique()->count(),
+            'categories' => $categories->count(),
+        ];
+
+        return view('landing', compact('products', 'categories', 'stats'));
     }
 }
 
