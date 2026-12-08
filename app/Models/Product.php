@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
@@ -42,39 +43,48 @@ class Product extends Model
 
     /**
      * Ambil produk tersedia (is_available = true, stock_qty > 0), opsional filter kategori.
+     *
+     * @return Collection<int, Product>
      */
-    public static function getByCategory(?int $categoryId = null)
+    public static function getByCategory(?int $categoryId = null): Collection
     {
         return static::with(['category', 'farm.farmer.user'])
             ->where('is_available', true)
             ->where('stock_qty', '>', 0)
-            ->when($categoryId, fn ($query) => $query->where('id_category', $categoryId))
+            ->when($categoryId, fn($query) => $query->where('id_category', $categoryId))
             ->orderBy('id_product', 'desc')
             ->get();
     }
 
+    /**
+     * @return BelongsTo<Farm, $this>
+     */
     public function farm(): BelongsTo
     {
         return $this->belongsTo(Farm::class, 'id_farm', 'id_farm');
     }
 
+    /**
+     * @return BelongsTo<Category, $this>
+     */
     public function category(): BelongsTo
     {
         return $this->belongsTo(Category::class, 'id_category', 'id_category');
     }
 
+    /**
+     * @return HasMany<CartItem, $this>
+     */
     public function cartItems(): HasMany
     {
         return $this->hasMany(CartItem::class, 'id_product', 'id_product');
     }
 
+    /**
+     * @return HasMany<OrderItem, $this>
+     */
     public function orderItems(): HasMany
     {
         return $this->hasMany(OrderItem::class, 'id_product', 'id_product');
-    }
-
-    public function bookmarks(): HasMany
-    {
-        return $this->hasMany(Bookmark::class, 'id_product', 'id_product');
     }
 }

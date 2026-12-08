@@ -21,11 +21,17 @@ class Farmer extends Model
         'whatsapp_number',
     ];
 
+    /**
+     * @return BelongsTo<User, $this>
+     */
     public function user(): BelongsTo
     {
         return $this->belongsTo(User::class, 'id_user', 'id_user');
     }
 
+    /**
+     * @return HasMany<Farm, $this>
+     */
     public function farms(): HasMany
     {
         return $this->hasMany(Farm::class, 'id_farmer', 'id_farmer');
@@ -34,6 +40,9 @@ class Farmer extends Model
     /**
      * Semua produk milik petani ini, ditelusuri lewat farm
      * (product tidak punya kolom id_farmer langsung).
+     */
+    /**
+     * @return HasManyThrough<Product, Farm, $this>
      */
     public function products(): HasManyThrough
     {

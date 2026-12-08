@@ -20,21 +20,33 @@ class Customer extends Model
         'profile_photo',
     ];
 
+    /**
+     * @return BelongsTo<User, $this>
+     */
     public function user(): BelongsTo
     {
         return $this->belongsTo(User::class, 'id_user', 'id_user');
     }
 
+    /**
+     * @return HasOne<Cart, $this>
+     */
     public function cart(): HasOne
     {
         return $this->hasOne(Cart::class, 'id_customer', 'id_customer');
     }
 
+    /**
+     * @return HasMany<Order, $this>
+     */
     public function orders(): HasMany
     {
         return $this->hasMany(Order::class, 'id_customer', 'id_customer');
     }
 
+    /**
+     * @return HasMany<Bookmark, $this>
+     */
     public function bookmarks(): HasMany
     {
         return $this->hasMany(Bookmark::class, 'id_customer', 'id_customer');

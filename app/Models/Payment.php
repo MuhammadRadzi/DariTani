@@ -17,6 +17,9 @@ class Payment extends Model
         'status',
     ];
 
+    /**
+     * @return BelongsTo<Order, $this>
+     */
     public function order(): BelongsTo
     {
         return $this->belongsTo(Order::class, 'id_order', 'id_order');

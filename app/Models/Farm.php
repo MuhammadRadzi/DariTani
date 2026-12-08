@@ -20,16 +20,25 @@ class Farm extends Model
         'description_farm',
     ];
 
+    /**
+     * @return BelongsTo<Farmer, $this>
+     */
     public function farmer(): BelongsTo
     {
         return $this->belongsTo(Farmer::class, 'id_farmer', 'id_farmer');
     }
 
+    /**
+     * @return HasMany<Product, $this>
+     */
     public function products(): HasMany
     {
         return $this->hasMany(Product::class, 'id_farm', 'id_farm');
     }
 
+    /**
+     * @return HasMany<Bookmark, $this>
+     */
     public function bookmarks(): HasMany
     {
         return $this->hasMany(Bookmark::class, 'id_farm', 'id_farm');

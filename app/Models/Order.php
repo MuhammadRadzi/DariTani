@@ -29,16 +29,25 @@ class Order extends Model
         'cancelled_at' => 'datetime',
     ];
 
+    /**
+     * @return BelongsTo<Customer, $this>
+     */
     public function customer(): BelongsTo
     {
         return $this->belongsTo(Customer::class, 'id_customer', 'id_customer');
     }
 
+    /**
+     * @return HasMany<OrderItem, $this>
+     */
     public function items(): HasMany
     {
         return $this->hasMany(OrderItem::class, 'id_order', 'id_order');
     }
 
+    /**
+     * @return HasMany<Payment, $this>
+     */
     public function payments(): HasMany
     {
         return $this->hasMany(Payment::class, 'id_order', 'id_order');
@@ -63,14 +72,16 @@ class Order extends Model
         $baris[] = str_repeat('-', 28);
 
         foreach ($this->items as $item) {
-            $subtotal = $item->qty * $item->price;
+            $qty = (float) $item->qty;
+            $price = (float) $item->price;
+            $subtotal = $qty * $price;
             $baris[] = $item->product?->product_name ?? 'Produk';
-            $baris[] = (float) $item->qty . ' Kg x Rp' . number_format($item->price, 0, ',', '.')
+            $baris[] = $qty . ' Kg x Rp' . number_format($price, 0, ',', '.')
                 . ' = Rp' . number_format($subtotal, 0, ',', '.');
         }
 
         $baris[] = str_repeat('-', 28);
-        $baris[] = '*Total: Rp' . number_format($this->total_amount, 0, ',', '.') . '*';
+        $baris[] = '*Total: Rp' . number_format((float) $this->total_amount, 0, ',', '.') . '*';
         $baris[] = '';
         $baris[] = '*Data Pengiriman*';
         $baris[] = 'Nama: ' . ($this->customer?->user?->name_user ?? '-');
@@ -82,6 +93,8 @@ class Order extends Model
         $waNumber = preg_replace('/\D+/', '', $farmer->whatsapp_number);
         if (str_starts_with($waNumber, '0')) {
             $waNumber = '62' . substr($waNumber, 1);
+        } elseif (! str_starts_with($waNumber, '62')) {
+            $waNumber = '62' . $waNumber; // mis. "812xxxx" tanpa 0 / +62
         }
 
         return 'https://wa.me/' . $waNumber . '?text=' . urlencode(implode("\n", $baris));
