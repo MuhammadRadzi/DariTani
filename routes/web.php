@@ -109,6 +109,7 @@ Route::middleware(['auth', 'role:admin'])->prefix('admin')->name('admin.')->grou
 
     Route::prefix('pengajuan-petani')->name('pengajuan-petani.')->group(function () {
         Route::get('/', [AdminFarmerApplicationController::class, 'index'])->name('index');
+        Route::patch('/{farmerApplication}/approve', [AdminFarmerApplicationController::class, 'approve'])->name('approve');
         Route::patch('/{farmerApplication}/reject', [AdminFarmerApplicationController::class, 'reject'])->name('reject');
     });
 });

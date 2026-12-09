@@ -36,7 +36,13 @@
                     @endif
 
                     @if ($application->isPending())
-                        <form action="{{ route('admin.pengajuan-petani.reject', $application) }}" method="POST" class="mt-3 flex gap-2">
+                        <form action="{{ route('admin.pengajuan-petani.approve', $application) }}" method="POST" class="mt-3">
+                            @csrf
+                            @method('PATCH')
+                            <button type="submit" class="text-sm text-green-700 font-medium px-3 py-1.5 rounded-lg hover:bg-green-50">Setujui</button>
+                        </form>
+
+                        <form action="{{ route('admin.pengajuan-petani.reject', $application) }}" method="POST" class="mt-1 flex gap-2">
                             @csrf
                             @method('PATCH')
                             <input type="text" name="rejection_reason" required maxlength="500" placeholder="Alasan penolakan"
