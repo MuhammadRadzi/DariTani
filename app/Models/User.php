@@ -58,6 +58,11 @@ class User extends Model implements AuthenticatableContract
         return $this->hasOne(Admin::class, 'id_user', 'id_user');
     }
 
+    public function farmerApplications(): HasMany
+    {
+        return $this->hasMany(FarmerApplication::class, 'id_user', 'id_user');
+    }
+
     public function notifications(): HasMany
     {
         return $this->hasMany(Notification::class, 'id_user', 'id_user');

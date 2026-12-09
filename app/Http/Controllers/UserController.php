@@ -50,7 +50,12 @@ class UserController extends Controller
         $user = Auth::user();
         $customer = $user->customer;
 
-        return view('user.edit', compact('user', 'customer'));
+        // Pengajuan terbaru (apa pun statusnya) untuk ditampilkan di Edit Profil.
+        $latestApplication = $user->farmerApplications()
+            ->orderByDesc('id_application')
+            ->first();
+
+        return view('user.edit', compact('user', 'customer', 'latestApplication'));
     }
 
     public function update(Request $request): RedirectResponse
