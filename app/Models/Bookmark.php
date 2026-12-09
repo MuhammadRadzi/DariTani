@@ -16,11 +16,17 @@ class Bookmark extends Model
         'id_farm',
     ];
 
+    /**
+     * @return BelongsTo<Customer, $this>
+     */
     public function customer(): BelongsTo
     {
         return $this->belongsTo(Customer::class, 'id_customer', 'id_customer');
     }
 
+    /**
+     * @return BelongsTo<Farm, $this>
+     */
     public function farm(): BelongsTo
     {
         return $this->belongsTo(Farm::class, 'id_farm', 'id_farm');
