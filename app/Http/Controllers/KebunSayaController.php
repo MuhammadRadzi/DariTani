@@ -41,11 +41,13 @@ class KebunSayaController extends Controller
             : $farmer->farms()->orderBy('id_farm')->firstOrFail();
 
         $farm->load('products.category');
-        $categories = Cache::remember(
+        $categories = Category::hydrate(Cache::remember(
             'categories.all',
             600,
-            fn () => Category::orderBy('id_category')->get(),
-        );
+            fn (): array => Category::orderBy('id_category')
+                ->get(['id_category', 'name_category', 'description', 'icon_category'])
+                ->toArray(),
+        ));
         $farms = $farmer->farms()->orderBy('id_farm')->get(['id_farm', 'name_farm']);
 
         return view('kebun-saya.index', compact('farm', 'farms', 'categories'));

@@ -36,11 +36,13 @@ class UserController extends Controller
             ->paginate(12)
             ->withQueryString();
 
-        $categories = Cache::remember(
+        $categories = Category::hydrate(Cache::remember(
             'categories.all',
             600,
-            fn () => Category::orderBy('id_category')->get(),
-        );
+            fn (): array => Category::orderBy('id_category')
+                ->get(['id_category', 'name_category', 'description', 'icon_category'])
+                ->toArray(),
+        ));
         $activeCategory = $kategori ? $categories->firstWhere('id_category', $kategori) : null;
 
         /** @var User $authUser */
