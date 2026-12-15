@@ -2,6 +2,10 @@
 
 @section('title', 'Edit Profil - DariTani.co.id')
 
+@push('head')
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.2/src/regular/style.css">
+@endpush
+
 @section('content')
     @php
         $hasFarmerInput = old('farm_name') !== null

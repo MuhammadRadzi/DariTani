@@ -8,6 +8,7 @@ use App\Models\User;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Cache;
 use Illuminate\View\View;
 
 class UserController extends Controller
@@ -17,7 +18,7 @@ class UserController extends Controller
         $q         = $request->query('q', '');
         $kategori  = $request->query('kategori', '');
 
-        $farms = Farm::with(['farmer.user', 'products'])
+        $farms = Farm::with(['farmer.user'])
             ->when($q, function ($query) use ($q) {
                 $query->where(function ($sub) use ($q) {
                     $sub->where('name_farm', 'like', "%{$q}%")
@@ -31,9 +32,17 @@ class UserController extends Controller
                     ->where('is_available', true)
                     ->where('stock_qty', '>', 0));
             })
-            ->get();
+            ->orderBy('id_farm')
+            ->paginate(12)
+            ->withQueryString();
 
-        $categories = Category::orderBy('id_category')->get();
+        $categories = Category::hydrate(Cache::remember(
+            'categories.all',
+            600,
+            fn (): array => Category::orderBy('id_category')
+                ->get(['id_category', 'name_category', 'description', 'icon_category'])
+                ->toArray(),
+        ));
         $activeCategory = $kategori ? $categories->firstWhere('id_category', $kategori) : null;
 
         /** @var User $authUser */

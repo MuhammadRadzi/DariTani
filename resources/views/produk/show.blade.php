@@ -8,6 +8,7 @@
     <div class="relative h-[204px] rounded-2xl overflow-hidden mb-5">
         @if ($farm->photo_farm)
             <img src="{{ asset('storage/' . $farm->photo_farm) }}" alt="{{ $farm->name_farm }}"
+                 fetchpriority="high" decoding="async"
                  class="absolute inset-0 w-full h-full object-cover">
         @else
             <div class="absolute inset-0 bg-gradient-to-br from-green-300 to-green-500"></div>
@@ -43,6 +44,8 @@
                 <div class="relative w-full aspect-square">
                     @if ($product->product_image)
                         <img src="{{ asset('storage/' . $product->product_image) }}" alt="{{ $product->product_name }}"
+                             @if ($loop->index >= 2) loading="lazy" @endif
+                             decoding="async"
                              class="absolute inset-0 w-full h-full object-cover">
                     @else
                         <div class="absolute inset-0 bg-gradient-to-br from-gray-100 to-gray-200"></div>

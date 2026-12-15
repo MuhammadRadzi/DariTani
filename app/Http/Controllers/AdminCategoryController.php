@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Category;
+use App\Services\ImageOptimizer;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
@@ -34,7 +35,7 @@ class AdminCategoryController extends Controller
         ]);
 
         if ($request->hasFile('icon_category')) {
-            $data['icon_category'] = $request->file('icon_category')->store('categories', 'public');
+            $data['icon_category'] = ImageOptimizer::storeOptimized($request->file('icon_category'), 'categories', 256);
         }
 
         Category::create($data);
@@ -64,7 +65,7 @@ class AdminCategoryController extends Controller
             if ($category->icon_category) {
                 Storage::disk('public')->delete($category->icon_category);
             }
-            $data['icon_category'] = $request->file('icon_category')->store('categories', 'public');
+            $data['icon_category'] = ImageOptimizer::storeOptimized($request->file('icon_category'), 'categories', 256);
         } else {
             unset($data['icon_category']);
         }

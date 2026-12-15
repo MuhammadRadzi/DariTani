@@ -7,8 +7,12 @@
     <meta name="description" content="DariTani.co.id mempertemukan petani hortikultura Malino, Kabupaten Gowa langsung dengan pelaku usaha Horeka dan pedagang di Makassar melalui katalog digital & informasi kontak langsung — tanpa perantara, gratis untuk petani.">
     <meta name="keywords" content="DariTani, DariTani.co.id, petani Malino, sayur Malino, kentang Malino, katalog hasil tani, Horeka Makassar, pedagang sayur Makassar">
 
-    <!-- Font Awesome / CDN Icons -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!-- Fonts & Icons (non-render-blocking) -->
+    <link rel="preconnect" href="https://fonts.bunny.net" crossorigin>
+    <link rel="stylesheet" href="https://fonts.bunny.net/css?family=instrument-sans:400,500,600&display=swap">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="preload" as="style" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" onload="this.onload=null;this.rel='stylesheet'">
+    <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"></noscript>
 
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 
@@ -40,8 +44,8 @@
     <div class="bg-gradient-to-b from-[#F5FAEE] via-[#F5FAEE] to-white pt-4">
     <!-- Main Navigation Bar -->
     <header x-data="{ hidden: false, hovering: false, lastY: 0, mobileOpen: false }"
-            @scroll.window="const y = window.scrollY; hidden = y > 90 && y > lastY && !hovering && !mobileOpen; lastY = y;"
-            @mousemove.window="if ($event.clientY < 80) hidden = false;"
+            @scroll.window.throttle.100ms.passive="const y = window.scrollY; hidden = y > 90 && y > lastY && !hovering && !mobileOpen; lastY = y;"
+            @mousemove.window.throttle.150ms="if ($event.clientY < 80) hidden = false;"
             @mouseenter="hovering = true; hidden = false;"
             @mouseleave="hovering = false; if (window.scrollY > 90 && !mobileOpen) hidden = true;"
             @click.outside="mobileOpen = false"
@@ -182,7 +186,7 @@
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
 
                 <!-- Left Hero Content -->
-                <div class="lg:col-span-6 space-y-6 text-left reveal" data-reveal-hero>
+                <div class="lg:col-span-6 space-y-6 text-left">
                     <p class="text-xs font-semibold uppercase tracking-[0.16em] text-brand-500">
                         Katalog Hasil Tani Malino, Kab. Gowa
                     </p>
@@ -209,10 +213,12 @@
                 </div>
 
                 <!-- Right Hero Photography -->
-                <div class="lg:col-span-6 reveal reveal-delay-1" data-reveal-hero>
+                <div class="lg:col-span-6">
                     <div class="rounded-2xl overflow-hidden shadow-lg border border-slate-200/80 bg-slate-100">
                         <img src="{{ asset('images/Petani1.jpg') }}"
                              alt="Lahan pertanian dataran tinggi Malino dengan petani memanen sayuran segar"
+                             width="1200" height="720"
+                             fetchpriority="high" decoding="async"
                              class="w-full h-[160px] sm:h-[240px] lg:h-[360px] object-cover">
                     </div>
                 </div>
@@ -448,6 +454,7 @@
                                 @if ($product->product_image)
                                     <img src="{{ asset('storage/' . $product->product_image) }}"
                                          alt="{{ $product->product_name }}"
+                                         loading="lazy" decoding="async"
                                          class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
                                 @else
                                     <div class="w-full h-full flex items-center justify-center bg-slate-100 text-brand-400">
@@ -758,11 +765,7 @@
         let currentFarmerName = '';
         let currentFarmerPhone = '';
 
-        // First-load hero + scroll reveal animations
-        setTimeout(() => {
-            document.querySelectorAll('[data-reveal-hero]').forEach((el) => el.classList.add('is-visible'));
-        }, 60);
-
+        // Scroll reveal animations (below-the-fold only)
         const revealObserver = new IntersectionObserver((entries, obs) => {
             entries.forEach((e) => {
                 if (e.isIntersecting) {
@@ -772,7 +775,7 @@
             });
         }, { threshold: 0, rootMargin: '0px 0px -60px 0px' });
 
-        document.querySelectorAll('.reveal:not([data-reveal-hero])').forEach((el) => revealObserver.observe(el));
+        document.querySelectorAll('.reveal').forEach((el) => revealObserver.observe(el));
 
         // Category catalog filter
         function filterCatalog(category, btnElement) {

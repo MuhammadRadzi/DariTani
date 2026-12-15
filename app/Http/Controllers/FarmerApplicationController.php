@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\FarmerApplication;
 use App\Models\User;
+use App\Services\ImageOptimizer;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -64,7 +65,7 @@ class FarmerApplicationController extends Controller
         $data['whatsapp_number'] = $wa;
 
         if ($request->hasFile('farm_photo')) {
-            $data['farm_photo'] = $request->file('farm_photo')->store('farmer-applications', 'public');
+            $data['farm_photo'] = ImageOptimizer::storeOptimized($request->file('farm_photo'), 'farmer-applications', 1200);
         } else {
             unset($data['farm_photo']);
         }

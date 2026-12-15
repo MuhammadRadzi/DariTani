@@ -5,9 +5,11 @@ namespace App\Http\Controllers;
 use App\Models\Category;
 use App\Models\Farm;
 use App\Models\Product;
+use App\Services\ImageOptimizer;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Cache;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
 
 class KebunSayaController extends Controller
@@ -39,7 +41,13 @@ class KebunSayaController extends Controller
             : $farmer->farms()->orderBy('id_farm')->firstOrFail();
 
         $farm->load('products.category');
-        $categories = Category::all();
+        $categories = Category::hydrate(Cache::remember(
+            'categories.all',
+            600,
+            fn (): array => Category::orderBy('id_category')
+                ->get(['id_category', 'name_category', 'description', 'icon_category'])
+                ->toArray(),
+        ));
         $farms = $farmer->farms()->orderBy('id_farm')->get(['id_farm', 'name_farm']);
 
         return view('kebun-saya.index', compact('farm', 'farms', 'categories'));
@@ -64,7 +72,7 @@ class KebunSayaController extends Controller
             if ($farm->photo_farm) {
                 Storage::disk('public')->delete($farm->photo_farm);
             }
-            $data['photo_farm'] = $request->file('photo_farm')->store('farms', 'public');
+            $data['photo_farm'] = ImageOptimizer::storeOptimized($request->file('photo_farm'), 'farms', 1200);
         } else {
             unset($data['photo_farm']);
         }
@@ -80,7 +88,7 @@ class KebunSayaController extends Controller
         $data = $this->validateProduk($request);
 
         if ($request->hasFile('product_image')) {
-            $data['product_image'] = $request->file('product_image')->store('products', 'public');
+            $data['product_image'] = ImageOptimizer::storeOptimized($request->file('product_image'), 'products', 800);
         }
 
         $farm->products()->create($data);
@@ -97,7 +105,7 @@ class KebunSayaController extends Controller
             if ($product->product_image) {
                 Storage::disk('public')->delete($product->product_image);
             }
-            $data['product_image'] = $request->file('product_image')->store('products', 'public');
+            $data['product_image'] = ImageOptimizer::storeOptimized($request->file('product_image'), 'products', 800);
         }
 
         $product->update($data);
