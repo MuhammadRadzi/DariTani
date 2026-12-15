@@ -88,6 +88,8 @@
                                 @if ($item->product->product_image)
                                     <img src="{{ asset('storage/' . $item->product->product_image) }}"
                                          alt="{{ $item->product->product_name }}"
+                                         width="64" height="64"
+                                         loading="lazy" decoding="async"
                                          class="w-full h-full object-cover">
                                 @endif
                             </div>
@@ -100,33 +102,46 @@
                                 </p>
                             </div>
 
-                            {{-- Qty selector, update tanpa reload + subtotal reaktif --}}
+                            {{-- Qty selector, update tanpa reload + subtotal reaktif + debounce --}}
                             <div
                                 x-data="{
                                     qty: {{ (int) $item->qty }},
+                                    confirmedQty: {{ (int) $item->qty }},
                                     loading: false,
-                                    async ubah(delta) {
+                                    timer: null,
+                                    controller: null,
+                                    ubah(delta) {
                                         const baru = Math.max(1, this.qty + delta);
                                         if (baru === this.qty) return;
-                                        const lama = this.qty;
                                         this.qty = baru;
                                         setQty({{ $item->id_cart_item }}, baru);
+                                        clearTimeout(this.timer);
+                                        this.timer = setTimeout(() => this.sync(), 300);
+                                    },
+                                    async sync() {
+                                        if (this.controller) this.controller.abort();
+                                        this.controller = new AbortController();
+                                        const targetQty = this.qty;
+                                        const fallbackQty = this.confirmedQty;
                                         this.loading = true;
                                         try {
                                             const res = await fetch('{{ route('keranjang.update', $item) }}', {
                                                 method: 'POST',
+                                                signal: this.controller.signal,
                                                 headers: {
                                                     'Content-Type': 'application/json',
                                                     'Accept': 'application/json',
                                                     'X-CSRF-TOKEN': '{{ csrf_token() }}',
                                                     'X-HTTP-Method-Override': 'PATCH',
                                                 },
-                                                body: JSON.stringify({ qty: this.qty }),
+                                                body: JSON.stringify({ qty: targetQty }),
                                             });
                                             if (!res.ok) throw new Error(await pesanGagal(res, 'Gagal mengubah jumlah'));
+                                            this.confirmedQty = targetQty;
                                         } catch (e) {
-                                            this.qty = lama;
-                                            setQty({{ $item->id_cart_item }}, lama);
+                                            if (e.name === 'AbortError') return;
+                                            this.qty = fallbackQty;
+                                            setQty({{ $item->id_cart_item }}, fallbackQty);
                                             $dispatch('toast', {
                                                 message: e instanceof TypeError ? 'Gagal mengubah jumlah' : e.message,
                                             });
@@ -271,12 +286,17 @@
                         Batal
                     </button>
 
-                    <form method="POST" action="{{ route('checkout') }}" class="flex-1">
+                    <form method="POST" action="{{ route('checkout') }}" class="flex-1"
+                          x-data="{ submitting: false }"
+                          @submit="if (submitting) { $event.preventDefault(); return; } submitting = true;">
                         @csrf
                         <input type="hidden" name="id_farm" :value="idFarm">
                         <button type="submit"
+                                :disabled="submitting"
+                                :class="{ 'opacity-60 cursor-not-allowed': submitting }"
                                 class="w-full bg-brand-300 hover:bg-brand-400 transition-colors text-white text-sm font-medium py-2.5 rounded-full">
-                            Lanjut ke WhatsApp
+                            <span x-show="!submitting">Lanjut ke WhatsApp</span>
+                            <span x-show="submitting" style="display: none;">Memproses...</span>
                         </button>
                     </form>
                 </div>

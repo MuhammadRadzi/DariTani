@@ -6,6 +6,7 @@ use App\Models\Category;
 use App\Models\Product;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Cache;
 use Illuminate\View\View;
 
 class HomeController extends Controller
@@ -20,23 +21,30 @@ class HomeController extends Controller
             });
         }
 
-        $products = Product::with(['category', 'farm.farmer.user'])
-            ->where('is_available', true)
-            ->where('stock_qty', '>', 0)
-            ->orderBy('id_product', 'desc')
-            ->get();
+        $data = Cache::remember('landing.catalog', 300, function (): array {
+            $baseQuery = Product::where('is_available', true)
+                ->where('stock_qty', '>', 0);
 
-        $categories = Category::whereHas('products', function ($query) {
-            $query->where('is_available', true)->where('stock_qty', '>', 0);
-        })->get();
+            $products = (clone $baseQuery)
+                ->with(['category', 'farm.farmer.user'])
+                ->orderByDesc('id_product')
+                ->limit(24)
+                ->get();
 
-        $stats = [
-            'products'   => $products->count(),
-            'farms'      => $products->pluck('id_farm')->unique()->count(),
-            'categories' => $categories->count(),
-        ];
+            $categories = Category::whereHas('products', function ($query) {
+                $query->where('is_available', true)->where('stock_qty', '>', 0);
+            })->orderBy('id_category')->get();
 
-        return view('landing', compact('products', 'categories', 'stats'));
+            $stats = [
+                'products'   => (clone $baseQuery)->count(),
+                'farms'      => (clone $baseQuery)->distinct('id_farm')->count('id_farm'),
+                'categories' => $categories->count(),
+            ];
+
+            return compact('products', 'categories', 'stats');
+        });
+
+        return view('landing', $data);
     }
 }
 

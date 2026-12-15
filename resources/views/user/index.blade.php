@@ -59,6 +59,8 @@
                     @if ($category->icon_category)
                         <img src="{{ asset('storage/' . $category->icon_category) }}"
                              alt="{{ $category->name_category }}"
+                             width="36" height="36"
+                             loading="lazy" decoding="async"
                              class="w-9 h-9 object-contain">
                     @else
                         <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
@@ -98,6 +100,8 @@
                     {{-- Placeholder gambar kebun --}}
                     @if ($farm->photo_farm)
                         <img src="{{ asset('storage/' . $farm->photo_farm) }}" alt="{{ $farm->name_farm }}"
+                             @if ($loop->first) fetchpriority="high" @else loading="lazy" @endif
+                             decoding="async"
                              class="absolute inset-0 w-full h-full object-cover">
                     @else
                         <div class="absolute inset-0 bg-gradient-to-br from-green-200 to-green-400"></div>
@@ -200,5 +204,11 @@
             </div>
         @endforelse
     </div>
+
+    @if ($farms->hasPages())
+        <div class="pb-6">
+            {{ $farms->links() }}
+        </div>
+    @endif
 
 @endsection
