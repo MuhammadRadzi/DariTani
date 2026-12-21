@@ -30,6 +30,19 @@ return [
 
     /*
     |--------------------------------------------------------------------------
+    | Admin Seed Password
+    |--------------------------------------------------------------------------
+    |
+    | Password for the seeded admin account outside the local and testing
+    | environments. It must be set to a strong value before seeding a
+    | staging or production database.
+    |
+    */
+
+    'admin_seed_password' => env('ADMIN_SEED_PASSWORD'),
+
+    /*
+    |--------------------------------------------------------------------------
     | Application Debug Mode
     |--------------------------------------------------------------------------
     |

@@ -39,14 +39,16 @@ Aplikasi dapat diakses melalui browser di `http://localhost:8000`.
 
 ## Akun Demo Pengujian
 
-Setelah menjalankan `php artisan migrate --seed`, akun berikut siap digunakan:
+Akun demo berikut **hanya dibuat saat `APP_ENV=local` atau `APP_ENV=testing`**. Setelah menjalankan `php artisan migrate --seed` di salah satu environment tersebut, akun berikut siap digunakan:
 
 | Peran (Role) | Email | Password | Keterangan |
 |---|---|---|---|
 | **Pembeli (Customer)** | `radzi@daritani.co.id` | `password` | Menjelajahi kebun, memasukkan produk ke keranjang, riwayat pesanan |
 | **Petani (Farmer)** | `daengbaso@daritani.co.id` | `password` | Dashboard kebun, manajemen stok produk, kelola pesanan masuk |
 | **Petani (Farmer)** | `rudy@daritani.co.id` | `password` | Akun petani mitra Malino lainnya |
-| **Admin** | `admin@daritani.co.id` | `password` | Akun superadmin sistem |
+| **Admin** | `admin@daritani.co.id` | `password` | Akun superadmin sistem (local/testing saja) |
+
+> **Peringatan deploy:** Di staging/production, akun demo petani dan pembeli serta data demo (kebun, produk, keranjang, dan bookmark) tidak dibuat. Seeder hanya membuat admin dan kategori referensi. Sebelum menjalankan seeder di luar local/testing, isi `ADMIN_SEED_PASSWORD` di `.env` server dengan password kuat yang berbeda dari password demo; seeder akan gagal jika variabel itu kosong atau masih memakai password demo.
 
 ---
 
