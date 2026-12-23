@@ -28,7 +28,7 @@ class AuthController extends Controller
             ->whereIn('role', ['customer', 'farmer', 'admin'])
             ->first();
 
-        if (! $user || ! Hash::check($credentials['password'], $user->password_hash)) {
+        if (! $user || ! Hash::check($credentials['password'], $user->password_hash) || $user->is_active === false) {
             return back()
                 ->withErrors(['email_user' => 'Email atau password salah.'])
                 ->onlyInput('email_user');
