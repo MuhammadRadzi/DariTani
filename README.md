@@ -52,6 +52,8 @@ Akun demo berikut **hanya dibuat saat `APP_ENV=local` atau `APP_ENV=testing`**. 
 
 Saat domain production sudah aktif, isi `APP_URL` di `.env` server dengan URL HTTPS final (misalnya `https://daritani.co.id`, tanpa garis miring di akhir). Nilai ini dipakai untuk canonical URL, Open Graph, `/sitemap.xml`, dan `/robots.txt`.
 
+Sebelum membuka registrasi publik, periksa juga `LEGAL_OPERATOR_NAME` dan `LEGAL_CONTACT_EMAIL` di `.env` server. Nama pengelola dan email kontak tersebut ditampilkan pada `/privasi` dan `/syarat-ketentuan`; email kontak harus aktif dan dapat menerima permintaan terkait data pribadi. Jika isi dokumen legal berubah secara material, naikkan `LEGAL_PRIVACY_VERSION` dan/atau `LEGAL_TERMS_VERSION` agar persetujuan pengguna baru tercatat pada versi yang benar.
+
 ---
 
 ## Menjalankan Unit & Feature Test

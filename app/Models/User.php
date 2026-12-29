@@ -32,6 +32,9 @@ class User extends Model implements AuthenticatableContract
         'is_active',
         'login_with',
         'password_hash',
+        'terms_version',
+        'privacy_version',
+        'legal_accepted_at',
     ];
 
     protected $hidden = [
@@ -41,6 +44,7 @@ class User extends Model implements AuthenticatableContract
     protected $casts = [
         'is_active' => 'boolean',
         'created_at' => 'datetime',
+        'legal_accepted_at' => 'datetime',
     ];
 
     public function customer(): HasOne
