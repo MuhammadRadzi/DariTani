@@ -279,6 +279,32 @@
             @enderror
         </div>
 
+        {{-- Persetujuan legal --}}
+        <div>
+            <label for="legal_accepted" class="flex cursor-pointer items-start gap-3 rounded-lg border border-slate-200 bg-slate-50 px-3.5 py-3 text-sm leading-6 text-slate-700">
+                <input
+                    type="checkbox"
+                    name="legal_accepted"
+                    id="legal_accepted"
+                    value="1"
+                    @checked(old('legal_accepted'))
+                    aria-invalid="{{ $errors->has('legal_accepted') ? 'true' : 'false' }}"
+                    @error('legal_accepted') aria-describedby="legal_accepted-error" @enderror
+                    class="mt-1 size-4 shrink-0 rounded border-slate-300 text-brand-400 focus:ring-brand-300"
+                >
+                <span>
+                    Saya menyetujui
+                    <a href="{{ route('terms') }}" target="_blank" rel="noopener noreferrer" class="font-semibold text-brand-400 underline underline-offset-4 hover:text-brand-500">Syarat &amp; Ketentuan</a>
+                    dan
+                    <a href="{{ route('privacy') }}" target="_blank" rel="noopener noreferrer" class="font-semibold text-brand-400 underline underline-offset-4 hover:text-brand-500">Kebijakan Privasi</a>
+                    DariTani.
+                </span>
+            </label>
+            @error('legal_accepted')
+                <p id="legal_accepted-error" class="mt-1.5 text-xs font-medium text-red-700" role="alert">{{ $message }}</p>
+            @enderror
+        </div>
+
         {{-- Submit --}}
         <button
             type="submit"

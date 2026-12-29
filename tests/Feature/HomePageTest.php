@@ -95,6 +95,7 @@ class HomePageTest extends TestCase
             'email_user' => 'baru@example.com',
             'password' => 'password123',
             'password_confirmation' => 'password123',
+            'legal_accepted' => '1',
         ]);
 
         $response->assertRedirect('/user');

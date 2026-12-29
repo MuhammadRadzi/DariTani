@@ -731,6 +731,8 @@
                     <ul class="space-y-2 text-xs">
                         <li><a href="#kemitraan" class="hover:text-brand-200 transition-colors">Program Kemitraan</a></li>
                         <li><a href="{{ route('login') }}" class="hover:text-brand-200 transition-colors">Masuk Portal</a></li>
+                        <li><a href="{{ route('privacy') }}" class="hover:text-brand-200 transition-colors">Kebijakan Privasi</a></li>
+                        <li><a href="{{ route('terms') }}" class="hover:text-brand-200 transition-colors">Syarat &amp; Ketentuan</a></li>
                     </ul>
                 </div>
 

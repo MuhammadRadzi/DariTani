@@ -59,6 +59,9 @@ class AuthController extends Controller
             'name_user' => ['required', 'string', 'max:100'],
             'email_user' => ['required', 'email', 'max:150', 'unique:user,email_user'],
             'password' => ['required', 'string', 'min:8', 'confirmed'],
+            'legal_accepted' => ['accepted'],
+        ], [
+            'legal_accepted.accepted' => 'Anda harus menyetujui Syarat & Ketentuan dan Kebijakan Privasi untuk membuat akun.',
         ]);
 
         $user = User::create([
@@ -68,6 +71,9 @@ class AuthController extends Controller
             'is_active' => true,
             'login_with' => 'email',
             'password_hash' => Hash::make($validated['password']),
+            'terms_version' => (string) config('legal.terms_version'),
+            'privacy_version' => (string) config('legal.privacy_version'),
+            'legal_accepted_at' => now(),
         ]);
 
         Customer::create([

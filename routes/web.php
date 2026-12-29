@@ -6,6 +6,7 @@ use App\Http\Controllers\AdminFarmerApplicationController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\FarmerApplicationController;
 use App\Http\Controllers\HomeController;
+use App\Http\Controllers\LegalController;
 use App\Http\Controllers\UserController;
 use App\Http\Controllers\ProductController;
 use App\Http\Controllers\CartController;
@@ -28,6 +29,8 @@ use App\Http\Controllers\SeoController;
 Route::get('/', [HomeController::class, 'index'])->name('home');
 Route::get('/sitemap.xml', [SeoController::class, 'sitemap'])->name('sitemap');
 Route::get('/robots.txt', [SeoController::class, 'robots'])->name('robots');
+Route::get('/privasi', [LegalController::class, 'privacy'])->name('privacy');
+Route::get('/syarat-ketentuan', [LegalController::class, 'terms'])->name('terms');
 
 Route::middleware('guest')->group(function () {
     Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
