@@ -6,6 +6,67 @@
     <title>DariTani.co.id — Katalog Hasil Tani Malino untuk Pelaku Usaha Makassar</title>
     <meta name="description" content="DariTani.co.id mempertemukan petani hortikultura Malino, Kabupaten Gowa langsung dengan pelaku usaha Horeka dan pedagang di Makassar melalui katalog digital & informasi kontak langsung — tanpa perantara, gratis untuk petani.">
     <meta name="keywords" content="DariTani, DariTani.co.id, petani Malino, sayur Malino, kentang Malino, katalog hasil tani, Horeka Makassar, pedagang sayur Makassar">
+    <meta name="robots" content="index, follow, max-image-preview:large">
+    <meta name="theme-color" content="#23330E">
+    @php
+        $canonicalUrl = rtrim((string) config('app.url', 'http://localhost'), '/') . '/';
+        $socialImageUrl = rtrim((string) config('app.url', 'http://localhost'), '/') . '/images/Petani1.jpg';
+        $pageTitle = 'DariTani.co.id — Katalog Hasil Tani Malino untuk Pelaku Usaha Makassar';
+        $pageDescription = 'DariTani.co.id mempertemukan petani hortikultura Malino, Kabupaten Gowa langsung dengan pelaku usaha Horeka dan pedagang di Makassar melalui katalog digital & informasi kontak langsung — tanpa perantara, gratis untuk petani.';
+    @endphp
+    <link rel="canonical" href="{{ $canonicalUrl }}">
+    <link rel="icon" type="image/x-icon" href="{{ asset('favicon.ico') }}">
+    <link rel="icon" type="image/png" sizes="32x32" href="{{ asset('favicon-32x32.png') }}">
+    <link rel="icon" type="image/png" sizes="16x16" href="{{ asset('favicon-16x16.png') }}">
+    <link rel="apple-touch-icon" sizes="180x180" href="{{ asset('apple-touch-icon.png') }}">
+
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="id_ID">
+    <meta property="og:site_name" content="DariTani">
+    <meta property="og:title" content="{{ $pageTitle }}">
+    <meta property="og:description" content="{{ $pageDescription }}">
+    <meta property="og:url" content="{{ $canonicalUrl }}">
+    <meta property="og:image" content="{{ $socialImageUrl }}">
+    <meta property="og:image:width" content="720">
+    <meta property="og:image:height" content="509">
+    <meta property="og:image:alt" content="Petani memanen hasil pertanian di lahan dataran tinggi Malino">
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="{{ $pageTitle }}">
+    <meta name="twitter:description" content="{{ $pageDescription }}">
+    <meta name="twitter:image" content="{{ $socialImageUrl }}">
+    <meta name="twitter:image:alt" content="Petani memanen hasil pertanian di lahan dataran tinggi Malino">
+
+    <script type="application/ld+json">
+        {!! json_encode([
+            '@context' => 'https://schema.org',
+            '@graph' => [
+                [
+                    '@type' => 'WebSite',
+                    '@id' => $canonicalUrl . '#website',
+                    'url' => $canonicalUrl,
+                    'name' => 'DariTani',
+                    'description' => $pageDescription,
+                    'inLanguage' => 'id-ID',
+                ],
+                [
+                    '@type' => 'WebPage',
+                    '@id' => $canonicalUrl . '#webpage',
+                    'url' => $canonicalUrl,
+                    'name' => $pageTitle,
+                    'description' => $pageDescription,
+                    'isPartOf' => ['@id' => $canonicalUrl . '#website'],
+                    'primaryImageOfPage' => [
+                        '@type' => 'ImageObject',
+                        'url' => $socialImageUrl,
+                        'width' => 720,
+                        'height' => 509,
+                    ],
+                    'inLanguage' => 'id-ID',
+                ],
+            ],
+        ], JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) !!}
+    </script>
 
     <!-- Font Awesome / CDN Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">

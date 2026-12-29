@@ -50,6 +50,8 @@ Akun demo berikut **hanya dibuat saat `APP_ENV=local` atau `APP_ENV=testing`**. 
 
 > **Peringatan deploy:** Di staging/production, akun demo petani dan pembeli serta data demo (kebun, produk, keranjang, dan bookmark) tidak dibuat. Seeder hanya membuat admin dan kategori referensi. Sebelum menjalankan seeder di luar local/testing, isi `ADMIN_SEED_PASSWORD` di `.env` server dengan password kuat yang berbeda dari password demo; seeder akan gagal jika variabel itu kosong atau masih memakai password demo.
 
+Saat domain production sudah aktif, isi `APP_URL` di `.env` server dengan URL HTTPS final (misalnya `https://daritani.co.id`, tanpa garis miring di akhir). Nilai ini dipakai untuk canonical URL, Open Graph, `/sitemap.xml`, dan `/robots.txt`.
+
 ---
 
 ## Menjalankan Unit & Feature Test
