@@ -14,6 +14,7 @@ use App\Http\Controllers\KebunSayaController;
 use App\Http\Controllers\PesananMasukController;
 use App\Http\Controllers\PesananSayaController;
 use App\Http\Controllers\ProfilPetaniController;
+use App\Http\Controllers\SeoController;
 
 
 
@@ -25,6 +26,8 @@ use App\Http\Controllers\ProfilPetaniController;
 | petani diarahkan ke /kebun-saya dan customer ke /user (lihat AuthController).
 */
 Route::get('/', [HomeController::class, 'index'])->name('home');
+Route::get('/sitemap.xml', [SeoController::class, 'sitemap'])->name('sitemap');
+Route::get('/robots.txt', [SeoController::class, 'robots'])->name('robots');
 
 Route::middleware('guest')->group(function () {
     Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
